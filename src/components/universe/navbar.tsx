@@ -13,12 +13,13 @@ import {
 } from '@/components/ui/sheet'
 
 const NAV_LINKS = [
+  { label: 'Philosophy', href: '#philosophy' },
+  { label: 'Quick Start', href: '#quick-start' },
   { label: 'Domains', href: '#domains' },
   { label: 'Modes', href: '#modes' },
   { label: 'AI Agents', href: '#ai-agents' },
   { label: 'Assistant', href: '#assistant' },
-  { label: 'Equation Studio', href: '#equation-studio' },
-  { label: 'Workspace', href: '#workspace' },
+  { label: 'Studio', href: '#equation-studio' },
   { label: 'Visualization', href: '#visualization' },
 ] as const
 

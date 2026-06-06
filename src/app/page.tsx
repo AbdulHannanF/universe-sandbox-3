@@ -1,6 +1,8 @@
 import { StarField } from '@/components/universe/star-field'
 import { Navbar } from '@/components/universe/navbar'
 import { HeroSection } from '@/components/universe/hero-section'
+import { PhilosophySection } from '@/components/universe/philosophy-section'
+import { SimulationQuickStart } from '@/components/universe/simulation-quickstart'
 import { DomainsSection } from '@/components/universe/domains-section'
 import { FidelityModes } from '@/components/universe/fidelity-modes'
 import { AIAgents } from '@/components/universe/ai-agents'
@@ -11,6 +13,7 @@ import { VisualizationEngine } from '@/components/universe/visualization-engine'
 import { CloudSection } from '@/components/universe/cloud-section'
 import { ValidationSection } from '@/components/universe/validation-section'
 import { ReportGenerator } from '@/components/universe/report-generator'
+import { SectionDivider } from '@/components/universe/section-divider'
 import { Footer } from '@/components/universe/footer'
 
 export default function Home() {
@@ -19,15 +22,29 @@ export default function Home() {
       <Navbar />
       <main className="min-h-screen flex flex-col">
         <HeroSection />
+        <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
+        <PhilosophySection />
+        <SectionDivider color1="#8b5cf6" color2="#ec4899" />
+        <SimulationQuickStart />
+        <SectionDivider color1="#ec4899" color2="#ff6b35" />
         <DomainsSection />
+        <SectionDivider color1="#ff6b35" color2="#10b981" />
         <FidelityModes />
+        <SectionDivider color1="#10b981" color2="#00d4ff" />
         <AIAgents />
+        <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
         <ResearchAssistant />
+        <SectionDivider color1="#8b5cf6" color2="#f59e0b" />
         <EquationStudio />
+        <SectionDivider color1="#f59e0b" color2="#10b981" />
         <ResearchWorkspace />
+        <SectionDivider color1="#10b981" color2="#00d4ff" />
         <VisualizationEngine />
+        <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
         <CloudSection />
+        <SectionDivider color1="#8b5cf6" color2="#ff6b35" />
         <ValidationSection />
+        <SectionDivider color1="#ff6b35" color2="#ec4899" />
         <ReportGenerator />
         <div className="mt-auto">
           <Footer />

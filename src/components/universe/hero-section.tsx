@@ -1,25 +1,32 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react' // useState still needed for AnimatedStat
 import { motion } from 'framer-motion'
 import { Rocket, Compass, Sparkles, Cpu, Globe } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-// Floating particles component using CSS animation
-function FloatingParticles() {
-  const particles = Array.from({ length: 30 }, (_, i) => ({
-    id: i,
-    size: Math.random() * 4 + 1,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    duration: Math.random() * 8 + 6,
-    delay: Math.random() * 5,
-    opacity: Math.random() * 0.5 + 0.1,
-  }))
+// Floating particles - generated client-only to avoid hydration mismatch
+// Uses a seeded pseudo-random approach so values are deterministic on server & client
+function seededRandom(seed: number): number {
+  const x = Math.sin(seed * 9301 + 49297) * 233280
+  return x - Math.floor(x)
+}
 
+const PARTICLE_COUNT = 30
+const particleData = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+  id: i,
+  size: seededRandom(i * 7 + 1) * 4 + 1,
+  x: seededRandom(i * 13 + 2) * 100,
+  y: seededRandom(i * 17 + 3) * 100,
+  duration: seededRandom(i * 23 + 4) * 8 + 6,
+  delay: seededRandom(i * 29 + 5) * 5,
+  opacity: seededRandom(i * 31 + 6) * 0.5 + 0.1,
+}))
+
+function FloatingParticles() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {particles.map((p) => (
+      {particleData.map((p) => (
         <div
           key={p.id}
           className="absolute rounded-full animate-float"
@@ -57,6 +64,42 @@ const itemVariants = {
     y: 0,
     transition: { duration: 0.7, ease: 'easeOut' },
   },
+}
+
+function AnimatedStat({ target, label, suffix = '' }: { target: number; label: string; suffix?: string }) {
+  const [count, setCount] = useState(0)
+  const ref = useRef<HTMLSpanElement>(null)
+  const hasAnimated = useRef(false)
+
+  useEffect(() => {
+    if (hasAnimated.current) return
+    hasAnimated.current = true
+    const duration = 1500
+    const steps = 40
+    const stepTime = duration / steps
+    let current = 0
+    const timer = setInterval(() => {
+      current++
+      const progress = current / steps
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCount(Math.round(eased * target))
+      if (current >= steps) clearInterval(timer)
+    }, stepTime)
+    return () => clearInterval(timer)
+  }, [target])
+
+  return (
+    <div className="flex items-center gap-2">
+      <span ref={ref} className="text-cyan-400 font-bold text-lg tabular-nums">
+        {count}{suffix}
+      </span>
+      <span className="text-white/50">{label}</span>
+    </div>
+  )
+}
+
+function StatDivider() {
+  return <span className="text-cyan-500/50 text-xl hidden sm:inline">•</span>
 }
 
 export function HeroSection() {
@@ -212,23 +255,19 @@ export function HeroSection() {
           </Button>
         </motion.div>
 
-        {/* Stats row */}
+        {/* Stats row with animated counters */}
         <motion.div
           variants={itemVariants}
           className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base font-medium"
         >
-          {[
-            { value: '8', label: 'Scientific Domains' },
-            { value: '4', label: 'Fidelity Modes' },
-            { value: '7', label: 'AI Agents' },
-            { value: '∞', label: 'Possibilities' },
-          ].map((stat, i) => (
-            <div key={stat.label} className="flex items-center gap-2">
-              {i > 0 && <span className="text-cyan-500/50 text-xl hidden sm:inline">•</span>}
-              <span className="text-cyan-400 font-bold text-lg">{stat.value}</span>
-              <span className="text-white/50">{stat.label}</span>
-            </div>
-          ))}
+          <AnimatedStat target={8} label="Scientific Domains" suffix="" />
+          <StatDivider />
+          <AnimatedStat target={4} label="Fidelity Modes" suffix="" />
+          <StatDivider />
+          <AnimatedStat target={7} label="AI Agents" suffix="" />
+          <StatDivider />
+          <span className="text-cyan-400 font-bold text-lg">∞</span>
+          <span className="text-white/50">Possibilities</span>
         </motion.div>
       </motion.div>
 
