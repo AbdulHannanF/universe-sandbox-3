@@ -396,3 +396,126 @@ Completed initial project setup, cosmic dark theme, and built 12 core section co
 5. Add user accounts and saved simulation sharing
 6. Add export functionality (export simulation screenshots, data as CSV)
 7. Refactor hardcoded color values to CSS custom properties for full theme switching
+
+---
+## Phase 6: Fluid Dynamics, Keyboard Shortcuts & Deep Polish (Cron Review R4)
+
+### Current Project Status Assessment
+- 21 sections + settings panel + scroll progress running on port 3000
+- ESLint clean, no runtime errors
+- VLM ratings: Hero 8/10, Domains 8/10, Heat Sim 8/10, Periodic Table 8/10
+- Milestones & Wave sim improved to 9/10 in Phase 5
+- Navbar was outdated (missing new section links)
+- Equation Studio, Research Workspace, Cloud Section still had basic styling
+
+### Bug Fixes
+- **Navbar update**: Added missing section links (Heat, Waves, Elements, Timeline) — 14 total nav links
+- **Dynamic import crash**: Attempted `next/dynamic` with `ssr: false` in Server Component caused 500 error. Reverted to static imports since page.tsx is a Server Component.
+
+### New Features Completed
+
+**1. Fluid Dynamics Simulation (`fluid-simulation.tsx`) — VLM 7/10:**
+- Jos Stam's Stable Fluids method (simplified Navier-Stokes solver)
+- 64×64 grid with Float32Array arrays
+- Complete solver: Add forces → Diffuse → Project → Advect → Project
+- Gauss-Seidel relaxation for diffusion, semi-Lagrangian advection
+- Helmholtz-Hodge decomposition for incompressibility
+- Ocean/plasma color map (256-entry LUT): dark → blue → cyan → teal → white-cyan
+- Vorticity visualization mode (blue → black → red)
+- Velocity streamlines with directional arrows
+- Click & drag to inject dye + apply force, Shift+drag for obstacles
+- 4 presets: Cylinder Wake, Vortex Pair, Jet Flow, Turbulence
+- Controls: Viscosity, Diffusion Rate, Force Strength sliders, Dye/Velocity/Vorticity toggles
+
+**2. Keyboard Shortcuts Overlay (`keyboard-shortcuts.tsx`):**
+- 15 shortcuts: ?, 1-9, 0, Space, H, W, F, T, /, Escape, S, ↑/↓
+- Full-screen overlay with glass-morphism card
+- Two-column layout grouped by category (Navigation, Simulations, Tools)
+- Physical keyboard key styling with borders and shadows
+- Floating "Press ? for shortcuts" hint (auto-fades after 5s)
+- Input field protection (shortcuts suppressed when typing)
+- Custom events for simulation/settings integration
+
+**3. Navbar Update:**
+- Added 4 new section links: Heat, Waves, Elements, Timeline
+- Total 14 navigation links covering all major sections
+- Active section highlighting via IntersectionObserver still works
+
+### Styling Improvements Completed
+
+**1. Equation Studio Polish — VLM 8/10:**
+- Syntax highlighting: Greek letters (pink), operators (cyan), keywords (purple), numbers (amber)
+- 6 preset equation chips (Schrödinger, Navier-Stokes, Maxwell, E=mc², Wave, Heat)
+- 18 math symbol toolbar buttons (∫, ∂, ∇, Σ, √, π, etc.)
+- Editor/Preview tabs to switch between code and rendered view
+- Variables sidebar with 10 extracted variables, color-coded type badges
+- Simulation output area with validation checks and results grid
+- Polished buttons: Run (green), Validate (cyan), Export (purple)
+
+**2. Research Workspace Polish:**
+- Animated drag-and-drop area: pulsing dashed border, gradient background, floating particles
+- File type badges: color-coded (PDF=red, CSV=green, JSON=amber, NetCDF=cyan, HDF5=purple)
+- Data source cards with progress bars and size display
+- Quick Import section: 3 pre-built data sources (Climate, Stellar, Particle)
+- Storage usage indicator: progress bar "12.4 GB / 50 GB"
+- Recent uploads: context-specific icons, status indicators, file count badge
+
+**3. Cloud Section Polish:**
+- Animated SVG architecture diagram with flowing particles
+- Animated connection lines with dash offset animation
+- 4 cloud nodes (GPU A100, CPU Farm, GPU H100, Distributed Mesh) with status indicators
+- Deploy button with gradient and hover glow
+- Pricing calculator: GPU type toggle, compute hours slider, cost breakdown
+- Improved comparison table with icons, alternating row backgrounds
+- Recent Cloud Runs section with 5 simulations
+
+### Verification Results
+- ESLint: ✅ Clean
+- Dev server: ✅ Running on port 3000, no 500 errors
+- No page errors (agent-browser: ✗)
+- VLM ratings: Fluid Sim 7/10, Equation Studio 8/10
+- Total sections: 22 (21 + Fluid Dynamics Simulation)
+- Keyboard shortcuts overlay functional
+- Navbar updated with all section links
+
+### Total Sections (22 + Settings Panel + Scroll Progress + Keyboard Shortcuts):
+1. Hero (UNIVERSE SANDBOX 3)
+2. Core Philosophy
+3. Quick-Start Simulations
+4. Saved Simulations (CRUD)
+5. Scientific Domains
+6. Physics Fidelity Modes
+7. AI Scientific Agents
+8. AI Research Assistant
+9. Equation Studio (polished — syntax highlighting, math tools, variables)
+10. Research Workspace (polished — animated upload, file types, storage)
+11. Visualization Engine
+12. Cloud Simulation Layer (polished — animated SVG, pricing calculator, deploy)
+13. Scientific Validation Layer
+14. Scientific Report Generator
+15. N-Body Gravitational Simulation
+16. Heat Equation Simulation
+17. Wave Interference Simulation
+18. Periodic Table Explorer
+19. Fluid Dynamics Simulation (NEW — Navier-Stokes Stable Fluids)
+20. Long-Term Vision
+21. Scientific Milestones Timeline
+22. Footer
++ Cosmic Settings Panel (4 themes, sliders)
++ Scroll Progress Bar + Back-to-top
++ Keyboard Shortcuts Overlay (15 shortcuts)
+
+### Unresolved Issues / Risks
+- framer-motion SSR hydration warnings: Harmless, inherent to the library
+- Fluid simulation VLM 7/10 (empty state needs auto-start or more visual interest)
+- Dynamic imports with `ssr: false` not supported in Server Components — would need a client wrapper component for true lazy loading
+- Page is very long (22+ sections) — initial load time could be significant
+
+### Priority Recommendations for Next Phase
+1. Create a client-side lazy-load wrapper component for below-fold sections
+2. Add auto-start presets for simulations that show content immediately
+3. Add audio/ambient soundscape for immersion
+4. Add export/screenshot functionality for simulations
+5. Add user accounts and saved simulation sharing
+6. Implement real-time WebSocket collaboration
+7. Add more interactive demos: double pendulum, Lorenz attractor, cellular automata

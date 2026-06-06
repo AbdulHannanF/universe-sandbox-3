@@ -15,15 +15,17 @@ import { CloudSection } from '@/components/universe/cloud-section'
 import { ValidationSection } from '@/components/universe/validation-section'
 import { ReportGenerator } from '@/components/universe/report-generator'
 import { NBodySimulation } from '@/components/universe/nbody-simulation'
+import { HeatSimulation } from '@/components/universe/heat-simulation'
 import { WaveSimulation } from '@/components/universe/wave-simulation'
+import { FluidSimulation } from '@/components/universe/fluid-simulation'
+import { PeriodicTable } from '@/components/universe/periodic-table'
 import { LongTermVision } from '@/components/universe/long-term-vision'
 import { MilestonesTimeline } from '@/components/universe/milestones-timeline'
 import { SectionDivider } from '@/components/universe/section-divider'
 import { Footer } from '@/components/universe/footer'
 import { CosmicSettingsProvider, CosmicSettingsPanel } from '@/components/universe/cosmic-settings'
-import { PeriodicTable } from '@/components/universe/periodic-table'
-import { HeatSimulation } from '@/components/universe/heat-simulation'
 import { ScrollProgress } from '@/components/universe/scroll-progress'
+import { KeyboardShortcuts } from '@/components/universe/keyboard-shortcuts'
 
 export default function Home() {
   return (
@@ -67,6 +69,8 @@ export default function Home() {
           <WaveSimulation />
           <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
           <PeriodicTable />
+          <SectionDivider color1="#8b5cf6" color2="#00d4aa" />
+          <FluidSimulation />
           <SectionDivider color1="#8b5cf6" color2="#ec4899" />
           <LongTermVision />
           <SectionDivider color1="#00d4ff" color2="#ec4899" />
@@ -76,6 +80,7 @@ export default function Home() {
           </div>
         </main>
         <CosmicSettingsPanel />
+        <KeyboardShortcuts />
       </StarField>
     </CosmicSettingsProvider>
   )

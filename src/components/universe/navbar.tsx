@@ -22,6 +22,10 @@ const NAV_LINKS = [
   { label: 'Studio', href: '#equation-studio' },
   { label: 'Visualization', href: '#visualization' },
   { label: 'N-Body', href: '#nbody-sim' },
+  { label: 'Heat', href: '#heat-sim' },
+  { label: 'Waves', href: '#wave-sim' },
+  { label: 'Elements', href: '#periodic-table' },
+  { label: 'Timeline', href: '#milestones' },
   { label: 'Vision', href: '#vision' },
 ] as const
 
