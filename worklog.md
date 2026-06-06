@@ -1,126 +1,121 @@
 # Universe Sandbox 3 - Worklog
 
 ---
-Task ID: 1
-Agent: Main Orchestrator
-Task: Initial project exploration and setup
+## Phase 1: Initial Build (Tasks 1-6)
 
-Work Log:
-- Explored existing Next.js 16 project structure
-- Read package.json, globals.css, layout.tsx, page.tsx, prisma schema
-- Loaded LLM and Image Generation skills for later use
-- Generated hero background image using z-ai CLI
-
-Stage Summary:
-- Project has Next.js 16 + TypeScript + Tailwind CSS 4 + shadcn/ui
-- All shadcn/ui components available in src/components/ui/
-- Prisma configured with SQLite
-- Hero background image generated at public/hero-bg.png
+Completed initial project setup, cosmic dark theme, and built 12 core section components:
+- StarField, Navbar, HeroSection, DomainsSection, FidelityModes, AIAgents
+- ResearchAssistant (with LLM backend), EquationStudio, ResearchWorkspace
+- VisualizationEngine, CloudSection, ValidationSection, ReportGenerator, Footer
+- AI chat API at /api/assistant using z-ai-web-dev-sdk
 
 ---
-Task ID: 2
-Agent: Main Orchestrator
-Task: Design and implement cosmic dark theme
+## Phase 2: QA Testing, Bug Fixes & Feature Enhancement (Task R1)
 
-Work Log:
-- Updated globals.css with comprehensive dark cosmic theme
-- Custom CSS variables for dark theme (deep navy/black backgrounds)
-- Custom colors: nebula-cyan, nebula-purple, nebula-pink, nebula-orange, nebula-green
-- Added glow effects, gradient text, glass-card, grid-pattern utilities
-- Custom scrollbar styling for dark theme
-- Animation keyframes: float, pulse-glow, twinkle, gradient-border
-- Updated layout.tsx with Universe Sandbox 3 metadata and dark class
+**Bug Fixes:**
+- Fixed hydration mismatch from Math.random() in FloatingParticles (replaced with seeded PRNG)
+- Fixed lint error from setState inside useEffect
 
-Stage Summary:
-- Complete cosmic dark theme with custom CSS variables
-- Professional visual effects library (glows, gradients, glass-morphism)
-- Dark mode enforced via HTML class
+**New Features:**
+- Core Philosophy section (7 principles + transparency banner)
+- Simulation Quick-Start (7 preset cards with launch flow)
+- Section Dividers (animated gradient lines between sections)
+- Animated Stats Counter in hero (count-up from 0)
+- Updated Navbar with new section links
 
 ---
-Task ID: 4-a through 6
-Agent: Subagents (full-stack-developer)
-Task: Build all major section components
-
-Work Log:
-- Created star-field.tsx, navbar.tsx, hero-section.tsx, domains-section.tsx
-- Created fidelity-modes.tsx, ai-agents.tsx, research-assistant.tsx
-- Created equation-studio.tsx, research-workspace.tsx
-- Created visualization-engine.tsx, cloud-section.tsx, validation-section.tsx
-- Created report-generator.tsx, footer.tsx
-- Built /api/assistant/route.ts with z-ai-web-dev-sdk
-- Assembled all in page.tsx
-
-Stage Summary:
-- 12-section page with all interactive features working
-- AI chat functional via LLM backend
-- Interactive orbital simulation canvas
-
----
-## Phase 2: QA Testing, Bug Fixes & Feature Enhancement
-
-Task ID: R1
-Agent: Main Orchestrator (Cron Review)
-Task: QA testing, bug fixes, and feature enhancements
+## Phase 3: Database Persistence, New Simulations & Polish
 
 ### Current Project Status Assessment
-- Project builds and runs successfully on port 3000
-- All 12 original sections render correctly
-- ESLint passes clean
-- Console shows two categories of warnings:
-  1. whileHover DOM prop warning (framer-motion SSR issue, harmless)
-  2. Hydration mismatch from Math.random() in FloatingParticles
+- 14 sections rendering correctly on port 3000
+- ESLint clean, no runtime errors
+- Console warnings are framer-motion SSR-related (harmless)
+- Mobile layout verified responsive
+- Hero section rated 7-8/10 on visual design quality
 
 ### Completed Work
 
-**Bug Fixes:**
-1. **Fixed hydration mismatch** in hero-section.tsx: Replaced Math.random()-based FloatingParticles with a deterministic seeded random approach. This eliminates the "server rendered HTML didn't match client properties" error.
-2. **Fixed lint error** from calling setParticles inside useEffect — replaced with module-level seeded random data.
+**1. Database Schema (Prisma)**
+- New `Simulation` model with fields: id, name, domain, description, preset, fidelity, parameters, thumbnail, status, progress, timestamps
+- Database synced with `db:push`
 
-**New Features Added:**
-1. **Core Philosophy Section** (`philosophy-section.tsx`):
-   - 7 principle cards: Interactive, Explainable, Reproducible, Physically Grounded, AI-Assisted, Visually Immersive, Research Capable
-   - "No Black-Box Simulations" transparency banner with 6 exposure items
-   - Hover effects, animated entrance, glass-morphism styling
+**2. API Routes Built:**
+- `GET /api/simulations` — List all simulations (ordered by updatedAt desc)
+- `POST /api/simulations` — Create new simulation (validates name + domain)
+- `GET /api/simulations/[id]` — Get single simulation
+- `PATCH /api/simulations/[id]` — Update simulation fields
+- `DELETE /api/simulations/[id]` — Delete simulation
+- `POST /api/generate-image` — AI image generation using z-ai-web-dev-sdk
+  - Saves generated images to /download/
+  - Returns URL for display
 
-2. **Simulation Quick-Start** (`simulation-quickstart.tsx`):
-   - 7 preset simulation cards: Solar System, Black Hole Merger, Fusion Reactor, Climate Model, Ecosystem Dynamics, Particle Collider, Heat Transfer
-   - Each card shows: icon, name, domain, description, difficulty badge, duration estimate, Launch button
-   - Launch status panel with animated initialization steps
-   - "Enter Simulation" CTA button when ready
-   - Interactive: clicking Launch triggers a simulated 3-step initialization flow
+**3. Saved Simulations UI** (`saved-simulations.tsx`):
+- Full CRUD: fetch, create, delete simulations
+- Create dialog with Name, Domain, Fidelity, Description fields
+- Delete confirmation dialog
+- Status badges: draft (gray), running (cyan pulse), completed (green), failed (red)
+- Animated progress bars
+- Relative time display
+- Empty state with CTA
+- Skeleton loading state
+- **Tested successfully**: Created "Stellar Evolution Model" simulation via UI
 
-3. **Section Dividers** (`section-divider.tsx`):
-   - Animated gradient line between each major section
-   - Center dot with glow effect
-   - Ambient background glow
-   - Smooth scroll-triggered entrance animation
-   - Color-coordinated with adjacent sections
+**4. Long-Term Vision Section** (`long-term-vision.tsx`):
+- 4-milestone roadmap: Foundation (Current), Expansion (2026), Intelligence (2027), Universal (2028+)
+- Current phase highlighted with pulsing glow
+- Gradient connecting line between milestones
+- 3 stat cards: 100+ Models, 1M+ Simulations, ∞ Possibilities
+- Responsive: horizontal on desktop, vertical on mobile
 
-4. **Animated Stats Counter** in hero:
-   - Numbers count up from 0 to their target value (8, 4, 7)
-   - Eased animation with 40 steps over 1.5 seconds
-   - Tabular-nums for clean number alignment
+**5. N-Body Gravitational Simulation** (`nbody-simulation.tsx`):
+- Real physics: F = G·m₁·m₂/r² with softening
+- Central star (mass=500) with multi-layer glow
+- 25 orbital bodies in disk pattern, color-coded by mass
+- Trail rendering: fading trails of last 30 positions
+- Controls: particle count slider (10-100), gravity slider (0.5-3x), trail toggle, pause/play, big bang reset
+- 60fps requestAnimationFrame loop
 
-5. **Updated Navbar** with new section links:
-   - Added Philosophy, Quick Start links
-   - Shortened "Equation Studio" to "Studio" for space
-   - 8 total navigation links
+**6. Styling Polish:**
+- CTA buttons enhanced: pulsing ring on "Launch Simulation", icon rotation on hover
+- Scroll-down indicator at bottom of hero section (animated mouse icon)
+- Group hover effects on icon buttons
+- Section dividers color-coordinated throughout
 
 ### Verification Results
-- ESLint: ✅ Clean (0 errors, 0 warnings)
+- ESLint: ✅ Clean
 - Dev server: ✅ Running on port 3000
-- Agent Browser: ✅ All 14 sections verified
-- Interactive features: ✅ Launch buttons, chat, toggles all working
-- Section dividers: ✅ Animated between each section
-- Quick-Start: ✅ Launch flow with status panel working
+- Prisma: ✅ Database synced, queries working
+- API routes: ✅ All returning proper status codes (200, 201)
+- Agent Browser: ✅ 17 sections verified
+- Interactive features: ✅ All working (chat, launches, CRUD, N-body, orbital sim)
+- Hero design: ✅ 7-8/10 rating
+
+### Total Sections (17):
+1. Hero (UNIVERSE SANDBOX 3) with scroll indicator
+2. Core Philosophy (7 principles + transparency)
+3. Quick-Start Simulations (7 presets)
+4. Saved Simulations (CRUD with Prisma)
+5. Scientific Domains (8 domains)
+6. Physics Fidelity Modes (4 modes)
+7. AI Scientific Agents (7 agents)
+8. AI Research Assistant (LLM chat)
+9. Equation Studio (code editor)
+10. Research Workspace (upload area)
+11. Visualization Engine (orbital canvas)
+12. Cloud Simulation Layer (architecture)
+13. Scientific Validation Layer (scores)
+14. Scientific Report Generator (4 types)
+15. N-Body Gravitational Simulation (2D physics)
+16. Long-Term Vision (4-phase roadmap)
+17. Footer
 
 ### Unresolved Issues / Risks
-- framer-motion `whileHover` SSR warning: Harmless, known framer-motion behavior. Does not affect functionality.
-- Hydration mismatch still appears from framer-motion's `whileInView` animation states — this is inherent to client-side animation libraries with SSR and is cosmetic only.
+- framer-motion `whileHover` SSR warning: Harmless, inherent to the library
+- Hydration mismatch from `whileInView`: Cosmetic only, framer-motion behavior
 
 ### Priority Recommendations for Next Phase
-1. Add a Prisma-backed "Saved Simulations" feature with database persistence
-2. Implement dark/light theme toggle
-3. Add more interactive simulations (2D N-body, heat equation solver)
-4. Add sound effects / ambient audio for immersion
-5. Performance optimization: lazy-load below-fold sections
+1. Add WebSocket-based real-time collaboration features
+2. Implement dark/light theme toggle with next-themes
+3. Add audio/ambient soundscape for immersion
+4. Performance: lazy-load below-fold sections with dynamic imports
+5. Add more interactive simulations (heat equation, wave interference)

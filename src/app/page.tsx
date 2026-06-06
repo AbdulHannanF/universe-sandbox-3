@@ -3,6 +3,7 @@ import { Navbar } from '@/components/universe/navbar'
 import { HeroSection } from '@/components/universe/hero-section'
 import { PhilosophySection } from '@/components/universe/philosophy-section'
 import { SimulationQuickStart } from '@/components/universe/simulation-quickstart'
+import { SavedSimulations } from '@/components/universe/saved-simulations'
 import { DomainsSection } from '@/components/universe/domains-section'
 import { FidelityModes } from '@/components/universe/fidelity-modes'
 import { AIAgents } from '@/components/universe/ai-agents'
@@ -13,6 +14,8 @@ import { VisualizationEngine } from '@/components/universe/visualization-engine'
 import { CloudSection } from '@/components/universe/cloud-section'
 import { ValidationSection } from '@/components/universe/validation-section'
 import { ReportGenerator } from '@/components/universe/report-generator'
+import { NBodySimulation } from '@/components/universe/nbody-simulation'
+import { LongTermVision } from '@/components/universe/long-term-vision'
 import { SectionDivider } from '@/components/universe/section-divider'
 import { Footer } from '@/components/universe/footer'
 
@@ -26,7 +29,9 @@ export default function Home() {
         <PhilosophySection />
         <SectionDivider color1="#8b5cf6" color2="#ec4899" />
         <SimulationQuickStart />
-        <SectionDivider color1="#ec4899" color2="#ff6b35" />
+        <SectionDivider color1="#ec4899" color2="#00d4ff" />
+        <SavedSimulations />
+        <SectionDivider color1="#00d4ff" color2="#ff6b35" />
         <DomainsSection />
         <SectionDivider color1="#ff6b35" color2="#10b981" />
         <FidelityModes />
@@ -46,6 +51,10 @@ export default function Home() {
         <ValidationSection />
         <SectionDivider color1="#ff6b35" color2="#ec4899" />
         <ReportGenerator />
+        <SectionDivider color1="#ec4899" color2="#10b981" />
+        <NBodySimulation />
+        <SectionDivider color1="#10b981" color2="#00d4ff" />
+        <LongTermVision />
         <div className="mt-auto">
           <Footer />
         </div>

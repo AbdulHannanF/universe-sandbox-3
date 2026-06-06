@@ -21,6 +21,8 @@ const NAV_LINKS = [
   { label: 'Assistant', href: '#assistant' },
   { label: 'Studio', href: '#equation-studio' },
   { label: 'Visualization', href: '#visualization' },
+  { label: 'N-Body', href: '#nbody-sim' },
+  { label: 'Vision', href: '#vision' },
 ] as const
 
 export function Navbar() {

@@ -240,17 +240,19 @@ export function HeroSection() {
         >
           <Button
             size="lg"
-            className="relative px-8 py-6 text-lg font-semibold bg-cyan-500 hover:bg-cyan-400 text-black shadow-[0_0_30px_rgba(0,212,255,0.4)] hover:shadow-[0_0_50px_rgba(0,212,255,0.6)] transition-all duration-300 rounded-xl"
+            className="relative px-8 py-6 text-lg font-semibold bg-cyan-500 hover:bg-cyan-400 text-black shadow-[0_0_30px_rgba(0,212,255,0.4)] hover:shadow-[0_0_50px_rgba(0,212,255,0.6)] transition-all duration-300 rounded-xl group"
           >
-            <Rocket className="size-5 mr-2" />
+            <Rocket className="size-5 mr-2 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-[-15deg]" />
             Launch Simulation
+            {/* Pulsing ring */}
+            <span className="absolute inset-0 rounded-xl animate-ping opacity-20 bg-cyan-400 pointer-events-none" />
           </Button>
           <Button
             variant="outline"
             size="lg"
-            className="px-8 py-6 text-lg font-semibold border-white/30 text-white hover:bg-white/10 hover:border-white/50 transition-all duration-300 rounded-xl backdrop-blur-sm"
+            className="px-8 py-6 text-lg font-semibold border-white/30 text-white hover:bg-white/10 hover:border-white/50 transition-all duration-300 rounded-xl backdrop-blur-sm group"
           >
-            <Compass className="size-5 mr-2" />
+            <Compass className="size-5 mr-2 transition-transform duration-300 group-hover:rotate-45" />
             Explore Domains
           </Button>
         </motion.div>
@@ -273,6 +275,31 @@ export function HeroSection() {
 
       {/* Bottom gradient fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent z-10" />
+
+      {/* Scroll down indicator */}
+      <motion.div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 cursor-pointer"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 2 }}
+        onClick={() => {
+          const nextSection = document.getElementById('philosophy')
+          if (nextSection) nextSection.scrollIntoView({ behavior: 'smooth' })
+        }}
+      >
+        <span className="text-[10px] text-white/30 font-medium uppercase tracking-widest">Scroll to explore</span>
+        <motion.div
+          className="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center pt-1.5"
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          <motion.div
+            className="w-1 h-2 rounded-full bg-cyan-400"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </motion.div>
+      </motion.div>
 
       {/* Custom keyframes for floating particles */}
       <style jsx global>{`
