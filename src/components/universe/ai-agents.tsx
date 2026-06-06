@@ -18,6 +18,7 @@ import { toast } from 'sonner'
 interface AIAgent {
   id: string
   name: string
+  specialization: string
   icon: React.ElementType
   color: string
   description: string
@@ -28,6 +29,7 @@ const agents: AIAgent[] = [
   {
     id: 'astrophysicist',
     name: 'Astrophysicist Agent',
+    specialization: 'Stellar Expert',
     icon: Star,
     color: '#00d4ff',
     description: 'Builds and analyzes astrophysical simulations',
@@ -36,6 +38,7 @@ const agents: AIAgent[] = [
   {
     id: 'nuclear',
     name: 'Nuclear Engineer Agent',
+    specialization: 'Reactor Specialist',
     icon: Atom,
     color: '#ff6b35',
     description: 'Designs reactors and analyzes nuclear systems',
@@ -44,6 +47,7 @@ const agents: AIAgent[] = [
   {
     id: 'cosmologist',
     name: 'Cosmologist Agent',
+    specialization: 'Universe Architect',
     icon: Globe,
     color: '#8b5cf6',
     description: 'Explores large-scale universe evolution',
@@ -52,6 +56,7 @@ const agents: AIAgent[] = [
   {
     id: 'chemist',
     name: 'Chemist Agent',
+    specialization: 'Molecular Designer',
     icon: FlaskConical,
     color: '#f59e0b',
     description: 'Creates reaction models and simulations',
@@ -60,6 +65,7 @@ const agents: AIAgent[] = [
   {
     id: 'aerospace',
     name: 'Aerospace Engineer Agent',
+    specialization: 'Mission Planner',
     icon: Rocket,
     color: '#ec4899',
     description: 'Designs missions and vehicles',
@@ -68,6 +74,7 @@ const agents: AIAgent[] = [
   {
     id: 'mathematician',
     name: 'Mathematician Agent',
+    specialization: 'Formal Analyst',
     icon: Calculator,
     color: '#10b981',
     description: 'Derives equations and validates models',
@@ -76,6 +83,7 @@ const agents: AIAgent[] = [
   {
     id: 'reviewer',
     name: 'Research Reviewer Agent',
+    specialization: 'Peer Validator',
     icon: FileCheck,
     color: '#3b82f6',
     description: 'Checks simulations against scientific literature',
@@ -101,7 +109,7 @@ const cardVariants = {
     scale: 1,
     transition: {
       duration: 0.45,
-      ease: [0.25, 0.46, 0.45, 0.94],
+      ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number],
     },
   },
 }
@@ -127,8 +135,18 @@ export function AIAgents() {
 
   return (
     <section id="agents" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
-      {/* Subtle background */}
+      {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-black via-gray-950 to-black pointer-events-none" />
+
+      {/* Subtle background grid pattern */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.03]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+          backgroundSize: '60px 60px',
+        }}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header */}
@@ -144,7 +162,7 @@ export function AIAgents() {
               AI Scientific Agents
             </span>
           </h2>
-          <p className="text-white/50 text-lg sm:text-xl max-w-2xl mx-auto">
+          <p className="text-white/60 text-lg sm:text-xl max-w-2xl mx-auto">
             Specialized AI agents for every scientific domain
           </p>
         </motion.div>
@@ -207,7 +225,7 @@ export function AIAgents() {
 
                   <CardHeader className="pb-2">
                     <div className="flex items-center gap-3 mb-1">
-                      {/* Avatar with glow */}
+                      {/* Avatar with glow & status indicator */}
                       <div className="relative">
                         <div
                           className="absolute -inset-1 rounded-full blur-md opacity-0 group-hover:opacity-50 transition-opacity duration-500"
@@ -223,16 +241,35 @@ export function AIAgents() {
                             className="w-5 h-5"
                             style={{ color: agent.color }}
                           />
+                          {/* Pulsing green status dot */}
+                          <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3">
+                            <span
+                              className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                              style={{ backgroundColor: '#10b981' }}
+                            />
+                            <span
+                              className="relative inline-flex rounded-full h-3 w-3 border border-black"
+                              style={{ backgroundColor: '#10b981' }}
+                            />
+                          </span>
                         </div>
                       </div>
-                      <CardTitle
-                        className="text-sm font-semibold leading-tight group-hover:text-white transition-colors duration-300"
-                        style={{ color: agent.color }}
-                      >
-                        {agent.name}
-                      </CardTitle>
+                      <div className="min-w-0">
+                        <CardTitle
+                          className="text-base font-semibold leading-tight group-hover:text-white transition-colors duration-300"
+                          style={{ color: agent.color }}
+                        >
+                          {agent.name}
+                        </CardTitle>
+                        <span
+                          className="text-[11px] font-medium tracking-wide uppercase"
+                          style={{ color: `rgba(${rgb}, 0.6)` }}
+                        >
+                          {agent.specialization}
+                        </span>
+                      </div>
                     </div>
-                    <CardDescription className="text-xs leading-relaxed text-white/50 group-hover:text-white/70 transition-colors duration-300">
+                    <CardDescription className="text-xs leading-relaxed text-white/60 group-hover:text-white/70 transition-colors duration-300">
                       {agent.description}
                     </CardDescription>
                   </CardHeader>
@@ -244,9 +281,9 @@ export function AIAgents() {
                         <Badge
                           key={cap}
                           variant="outline"
-                          className="text-[10px] px-2 py-0.5 font-medium border-0 transition-colors duration-300"
+                          className="text-xs px-2.5 py-0.5 font-medium border-0 transition-colors duration-300"
                           style={{
-                            backgroundColor: `rgba(${rgb}, 0.08)`,
+                            backgroundColor: `rgba(${rgb}, 0.1)`,
                             color: agent.color,
                           }}
                         >
@@ -255,23 +292,28 @@ export function AIAgents() {
                       ))}
                     </div>
 
-                    {/* Consult button */}
+                    {/* Consult button - more prominent */}
                     <Button
                       variant="outline"
                       size="sm"
-                      className="w-full text-xs font-medium transition-all duration-200 border-0"
+                      className="w-full text-xs font-semibold transition-all duration-300 border-0 relative overflow-hidden"
                       style={{
-                        backgroundColor: `rgba(${rgb}, 0.08)`,
+                        backgroundColor: `rgba(${rgb}, 0.1)`,
                         color: agent.color,
+                        boxShadow: `0 0 0 0 rgba(${rgb}, 0)`,
                       }}
                       onClick={() => handleConsult(agent)}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.backgroundColor = agent.color
                         e.currentTarget.style.color = '#fff'
+                        e.currentTarget.style.boxShadow = `0 0 20px -4px rgba(${rgb}, 0.5), 0 4px 12px -2px rgba(${rgb}, 0.3)`
+                        e.currentTarget.style.transform = 'translateY(-1px)'
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = `rgba(${rgb}, 0.08)`
+                        e.currentTarget.style.backgroundColor = `rgba(${rgb}, 0.1)`
                         e.currentTarget.style.color = agent.color
+                        e.currentTarget.style.boxShadow = `0 0 0 0 rgba(${rgb}, 0)`
+                        e.currentTarget.style.transform = 'translateY(0)'
                       }}
                     >
                       Consult Agent

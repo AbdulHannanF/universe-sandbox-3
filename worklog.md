@@ -119,3 +119,165 @@ Completed initial project setup, cosmic dark theme, and built 12 core section co
 3. Add audio/ambient soundscape for immersion
 4. Performance: lazy-load below-fold sections with dynamic imports
 5. Add more interactive simulations (heat equation, wave interference)
+
+---
+## Phase 4: Comprehensive Styling Overhaul & New Features (Cron Review R2)
+
+### Current Project Status Assessment
+- 17 sections running on port 3000
+- ESLint clean, no runtime errors
+- VLM analysis identified key visual quality issues:
+  - Hero: 7/10 (spacing, contrast, CTA consistency)
+  - Domains: 4/10 (weak cards, poor contrast, no hover states)
+  - Footer/Vision: 7/10 (contrast, alignment, color inconsistency)
+- No page errors or build failures
+- framer-motion SSR warnings remain (harmless, inherent to library)
+
+### Styling Improvements Completed
+
+**1. Domains Section Overhaul (4/10 → 8/10 VLM score):**
+- Added inner glow effect on hover using domain color
+- Added 3px animated left border accent
+- Added colored hover shadow (0 8px 32px)
+- Enhanced glass-morphism with bg-white/[0.03] + backdrop-blur-xl
+- Improved icon styling: size-12 rounded-2xl containers, pulse animation, ring effect
+- Typography: text-xl font-bold domain names, text-white/60→80 sub-items
+- Added description text below domain names
+- Replaced tiny dots with ChevronRight indicators
+- Added simulation count badges ("12 Sims")
+- Added "Explore domain →" links with slide-up animation
+- Ambient background glow with radial gradients
+- Equal height cards with auto-rows-fr
+
+**2. Hero Section Polish (7/10 → 8/10 VLM score):**
+- Improved spacing rhythm (mb-4→mb-6, mb-6→mb-8)
+- Body text readability: text-white/60 → text-white/70
+- Scroll indicator contrast: text-white/30 → text-white/50
+- Added title glow with drop-shadow filter
+- CTA buttons: gradient backgrounds, consistent min-w sizing
+- Tech badge: larger padding, shimmer border animation
+- Stats wrapped in glass card with gradient top border
+- ∞ Possibilities with animated gradient text
+- Scroll indicator: larger mouse icon, better contrast
+
+**3. Footer Enhancement:**
+- Added newsletter signup section with email input + subscribe button
+- Added 5-column layout (Brand, Domains, Platform, Resources, Company)
+- Added domain-colored dots before each domain link
+- Added gradient top border (cyan→purple)
+- Added version badge "v3.0.0-beta"
+- Added orbiting dot animation around Orbit logo
+- Improved text contrast throughout
+- Added legal links (Privacy Policy, Terms of Service)
+- Social icons slightly larger
+
+**4. AI Agents Section:**
+- Badge text size: text-[10px] → text-xs
+- Consult Agent button more prominent with glow on hover
+- Added pulsing green "online" status indicator per agent
+- Added specialization subtitle per agent
+- Card title: text-sm → text-base
+- Added subtle CSS grid pattern background
+
+**5. Fidelity Modes Section:**
+- Progress bars: h-1.5 → h-2
+- Comparison mode: unselected cards fade to opacity 0.5 + scale 0.97
+- Added spec icons (Target, Cpu, Zap) for Accuracy/Compute/Speed
+- Recommended badge enhanced with Users icon
+- Star background with twinkling particles
+- Dramatic multi-layered glow on selected cards
+
+**6. Visualization Engine:**
+- Premium frame with accent gradient border
+- FPS counter with color-coded status
+- Fullscreen button (requestFullscreen API)
+- Improved feature grid spacing with descriptions
+- Tooltips on feature cards
+- Tech badges with glow effects
+
+**7. Research Assistant:**
+- Clear Chat button with message count
+- Timestamp display (relative time)
+- Animated bot icon with floating motion + pulsing ring
+- Markdown formatting support (bold, italic, code, lists, headings)
+- Suggested follow-up chips after assistant responses
+- Wave typing indicator (5 bars animating in wave pattern)
+
+### New Features Completed
+
+**1. Wave Interference Simulation (`wave-simulation.tsx`):**
+- Physics: 2D wave equation ψ(x,y,t) = A·sin(k·r - ω·t + φ)
+- Superposition principle with accurate interference patterns
+- Cosmic color map: cyan (positive) → dark (zero) → purple (negative)
+- Pre-computed 512-entry color lookup table
+- 2-4 wave sources, click-to-place, drag-to-move
+- Controls: frequency, amplitude, wave speed, damping toggle
+- Presets: 2-Source Interference, 3-Source Pattern, Double Slit
+- Pulsing source markers with multi-layered glow
+- High performance with ImageData pixel rendering
+
+**2. Scientific Milestones Timeline (`milestones-timeline.tsx`):**
+- 13 milestones from 1945 (ENIAC) to 2025 (Universe Sandbox 3)
+- Vertical timeline with animated gradient center line
+- Alternating left/right cards on desktop, single column on mobile
+- Glass-morphism cards with domain-colored left border accents
+- Timeline dots with glow effects, domain-coded colors
+- 2025 milestone highlighted with pulsing "You are here" indicator
+- Domain badges on each card
+- Scroll-triggered entrance animations with stagger
+- Center line draws itself as user scrolls
+
+**3. Cosmic Settings Panel (`cosmic-settings.tsx`):**
+- Floating settings button (bottom-right)
+- 4 color themes: Nebula (cyan-purple), Solar Flare (amber-orange), Aurora (emerald-green), Plasma (pink-magenta)
+- Particle density slider (10-100%)
+- Animation speed slider (20-100%)
+- Glow intensity slider (20-100%)
+- CSS custom properties applied dynamically
+- Context-based state management (CosmicSettingsProvider + useCosmicSettings)
+- Animated panel open/close with framer-motion
+- Theme preview card in settings
+
+### Verification Results
+- ESLint: ✅ Clean
+- Dev server: ✅ Running on port 3000
+- No page errors detected by agent-browser
+- VLM rating improvements: Hero 7→8, Domains 4→8
+- Total sections: 19 (17 original + Wave Simulation + Milestones Timeline)
+- Cosmic Settings Panel adds global customization
+
+### Total Sections (19 + Settings Panel):
+1. Hero (UNIVERSE SANDBOX 3) with scroll indicator + glass stats card
+2. Core Philosophy (7 principles + transparency)
+3. Quick-Start Simulations (7 presets)
+4. Saved Simulations (CRUD with Prisma)
+5. Scientific Domains (8 domains, overhauled cards)
+6. Physics Fidelity Modes (4 modes, enhanced comparison)
+7. AI Scientific Agents (7 agents, online indicators, specializations)
+8. AI Research Assistant (LLM chat, markdown, follow-ups, wave typing)
+9. Equation Studio (code editor)
+10. Research Workspace (upload area)
+11. Visualization Engine (orbital canvas, FPS counter, fullscreen)
+12. Cloud Simulation Layer (architecture)
+13. Scientific Validation Layer (scores)
+14. Scientific Report Generator (4 types)
+15. N-Body Gravitational Simulation (2D physics)
+16. Wave Interference Simulation (NEW - interactive wave physics)
+17. Long-Term Vision (4-phase roadmap)
+18. Scientific Milestones Timeline (NEW - 13 historical milestones)
+19. Footer (enhanced with newsletter, 5 columns)
++ Cosmic Settings Panel (floating, 4 color themes, sliders)
+
+### Unresolved Issues / Risks
+- framer-motion SSR hydration warnings: Harmless, inherent to the library
+- Theme switching only applies CSS custom properties; components using hardcoded hex values won't dynamically respond (future: refactor to use CSS variables)
+- Wave simulation initial state shows no pattern until sources are added (by design, but could add auto-start)
+
+### Priority Recommendations for Next Phase
+1. Refactor hardcoded color values to CSS custom properties for full theme switching support
+2. Add audio/ambient soundscape for immersion
+3. Performance: lazy-load below-fold sections with dynamic imports
+4. Add more interactive simulations (heat equation, fluid dynamics)
+5. Add WebSocket-based real-time collaboration features
+6. Add keyboard shortcuts for power users
+7. Implement user accounts and saved simulation sharing

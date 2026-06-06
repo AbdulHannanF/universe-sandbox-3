@@ -187,8 +187,8 @@ export function HeroSection() {
         animate="visible"
       >
         {/* Floating tech badge */}
-        <motion.div variants={itemVariants} className="mb-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-sm font-medium backdrop-blur-sm">
+        <motion.div variants={itemVariants} className="mb-10">
+          <div className="hero-tech-badge inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-sm font-medium backdrop-blur-sm relative">
             <Sparkles className="size-4" />
             <span>Powered by AI</span>
             <span className="text-cyan-500/50">•</span>
@@ -203,7 +203,7 @@ export function HeroSection() {
         {/* Main title */}
         <motion.h1
           variants={itemVariants}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-none mb-4"
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-none mb-6 hero-title-glow"
         >
           <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
             UNIVERSE
@@ -217,7 +217,7 @@ export function HeroSection() {
         {/* Subtitle */}
         <motion.p
           variants={itemVariants}
-          className="text-xl sm:text-2xl md:text-3xl font-light text-white/80 mb-6 tracking-wide"
+          className="text-xl sm:text-2xl md:text-3xl font-light text-white/80 mb-8 tracking-wide"
         >
           The Ultimate Scientific Simulation Platform
         </motion.p>
@@ -225,7 +225,7 @@ export function HeroSection() {
         {/* Description */}
         <motion.p
           variants={itemVariants}
-          className="text-base sm:text-lg text-white/60 max-w-2xl mb-10 leading-relaxed"
+          className="text-base sm:text-lg text-white/70 max-w-2xl mb-12 leading-relaxed"
         >
           Harness the power of cutting-edge AI agents, real-time physics engines, and
           cloud-scale computing to simulate everything from quantum particles to entire
@@ -240,7 +240,7 @@ export function HeroSection() {
         >
           <Button
             size="lg"
-            className="relative px-8 py-6 text-lg font-semibold bg-cyan-500 hover:bg-cyan-400 text-black shadow-[0_0_30px_rgba(0,212,255,0.4)] hover:shadow-[0_0_50px_rgba(0,212,255,0.6)] transition-all duration-300 rounded-xl group"
+            className="relative px-8 py-6 text-lg font-semibold bg-gradient-to-r from-cyan-500 via-cyan-400 to-blue-500 hover:from-cyan-400 hover:via-cyan-300 hover:to-blue-400 text-black shadow-[0_0_30px_rgba(0,212,255,0.4)] hover:shadow-[0_0_50px_rgba(0,212,255,0.6)] transition-all duration-300 rounded-xl group min-w-[220px]"
           >
             <Rocket className="size-5 mr-2 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-[-15deg]" />
             Launch Simulation
@@ -250,26 +250,34 @@ export function HeroSection() {
           <Button
             variant="outline"
             size="lg"
-            className="px-8 py-6 text-lg font-semibold border-white/30 text-white hover:bg-white/10 hover:border-white/50 transition-all duration-300 rounded-xl backdrop-blur-sm group"
+            className="px-8 py-6 text-lg font-semibold border-white/30 text-white hover:bg-white/10 hover:border-cyan-400/50 transition-all duration-300 rounded-xl backdrop-blur-sm group min-w-[220px] explore-btn-hover"
           >
             <Compass className="size-5 mr-2 transition-transform duration-300 group-hover:rotate-45" />
             Explore Domains
           </Button>
         </motion.div>
 
-        {/* Stats row with animated counters */}
+        {/* Stats row with animated counters - wrapped in glass card */}
         <motion.div
           variants={itemVariants}
-          className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base font-medium"
+          className="w-full max-w-2xl"
         >
-          <AnimatedStat target={8} label="Scientific Domains" suffix="" />
-          <StatDivider />
-          <AnimatedStat target={4} label="Fidelity Modes" suffix="" />
-          <StatDivider />
-          <AnimatedStat target={7} label="AI Agents" suffix="" />
-          <StatDivider />
-          <span className="text-cyan-400 font-bold text-lg">∞</span>
-          <span className="text-white/50">Possibilities</span>
+          <div className="hero-stats-card rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md px-6 sm:px-8 py-5 sm:py-6 relative overflow-hidden">
+            {/* Gradient top border */}
+            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base font-medium">
+              <AnimatedStat target={8} label="Scientific Domains" suffix="" />
+              <StatDivider />
+              <AnimatedStat target={4} label="Fidelity Modes" suffix="" />
+              <StatDivider />
+              <AnimatedStat target={7} label="AI Agents" suffix="" />
+              <StatDivider />
+              <div className="flex items-center gap-2">
+                <span className="hero-gradient-text font-bold text-lg">∞</span>
+                <span className="text-white/50">Possibilities</span>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </motion.div>
 
@@ -287,21 +295,21 @@ export function HeroSection() {
           if (nextSection) nextSection.scrollIntoView({ behavior: 'smooth' })
         }}
       >
-        <span className="text-[10px] text-white/30 font-medium uppercase tracking-widest">Scroll to explore</span>
+        <span className="text-[10px] text-white/50 font-medium uppercase tracking-widest">Scroll to explore</span>
         <motion.div
-          className="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center pt-1.5"
-          animate={{ opacity: [0.5, 1, 0.5] }}
+          className="w-6 h-9 rounded-full border border-white/30 flex items-start justify-center pt-2"
+          animate={{ opacity: [0.6, 1, 0.6] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
           <motion.div
-            className="w-1 h-2 rounded-full bg-cyan-400"
-            animate={{ y: [0, 8, 0] }}
+            className="w-1 h-2.5 rounded-full bg-cyan-400"
+            animate={{ y: [0, 10, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
           />
         </motion.div>
       </motion.div>
 
-      {/* Custom keyframes for floating particles */}
+      {/* Custom keyframes for floating particles, tech badge shimmer, gradient text, and explore button */}
       <style jsx global>{`
         @keyframes float {
           0%, 100% {
@@ -323,6 +331,49 @@ export function HeroSection() {
         }
         .animate-float {
           animation: float linear infinite;
+        }
+
+        @keyframes shimmer-border {
+          0% {
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.05);
+          }
+          50% {
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+          }
+          100% {
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.05);
+          }
+        }
+        .hero-tech-badge {
+          animation: shimmer-border 3s ease-in-out infinite;
+        }
+
+        @keyframes gradient-shift {
+          0%, 100% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+        }
+        .hero-gradient-text {
+          background: linear-gradient(90deg, #00d4ff, #8b5cf6, #ec4899, #00d4ff);
+          background-size: 300% 100%;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          animation: gradient-shift 4s ease-in-out infinite;
+        }
+
+        .hero-title-glow {
+          filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.15)) drop-shadow(0 0 80px rgba(139, 92, 246, 0.1));
+        }
+
+        .explore-btn-hover:hover {
+          border-image: linear-gradient(135deg, rgba(0, 212, 255, 0.5), rgba(139, 92, 246, 0.5)) 1;
         }
       `}</style>
     </section>

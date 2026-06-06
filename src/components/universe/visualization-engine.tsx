@@ -2,11 +2,17 @@
 
 import { useRef, useEffect, useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { Eye, RotateCcw, Sparkles, Monitor } from 'lucide-react'
+import { Eye, RotateCcw, Sparkles, Monitor, Maximize2, Minimize2 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Slider } from '@/components/ui/slider'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 
 interface Planet {
   distance: number
@@ -26,12 +32,12 @@ const techBadges = [
 ]
 
 const features = [
-  { label: 'Ray Tracing', icon: Monitor },
-  { label: 'Volumetric Rendering', icon: Eye },
-  { label: 'Planet Rendering', icon: Sparkles },
-  { label: 'Stellar Rendering', icon: Sparkles },
-  { label: 'Particle Visualization', icon: Sparkles },
-  { label: 'Massive-Scale Simulations', icon: Monitor },
+  { label: 'Ray Tracing', icon: Monitor, description: 'Physically-based light transport' },
+  { label: 'Volumetric Rendering', icon: Eye, description: 'Nebulae, atmospheres & clouds' },
+  { label: 'Planet Rendering', icon: Sparkles, description: 'Procedural terrain & biomes' },
+  { label: 'Stellar Rendering', icon: Sparkles, description: 'Spectral-class star visuals' },
+  { label: 'Particle Visualization', icon: Sparkles, description: 'Millions of particles in real-time' },
+  { label: 'Massive-Scale Simulations', icon: Monitor, description: 'Billions of bodies computed' },
 ]
 
 function hexToRgb(hex: string): string {
@@ -49,6 +55,9 @@ export function VisualizationEngine() {
   const [showOrbits, setShowOrbits] = useState(true)
   const [showParticles, setShowParticles] = useState(true)
   const [rayTrace, setRayTrace] = useState(false)
+  const [fps, setFps] = useState(0)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const canvasContainerRef = useRef<HTMLDivElement>(null)
 
   const planetsRef = useRef<Planet[]>([
     { distance: 60, speed: 0.8, radius: 5, color: '#ff6b35', angle: 0 },
@@ -60,9 +69,12 @@ export function VisualizationEngine() {
 
   const particlesRef = useRef<Array<{ angle: number; distance: number; speed: number; size: number; opacity: number }>>([])
 
+  // FPS tracking
+  const fpsFramesRef = useRef<number[]>([])
+
   // Initialize particles
   useEffect(() => {
-    const particles = []
+    const particles: Array<{ angle: number; distance: number; speed: number; size: number; opacity: number }> = []
     for (let i = 0; i < 40; i++) {
       particles.push({
         angle: Math.random() * Math.PI * 2,
@@ -235,6 +247,20 @@ export function VisualizationEngine() {
     let time = 0
     const animate = () => {
       time += 1
+
+      // FPS calculation
+      const now = performance.now()
+      fpsFramesRef.current.push(now)
+      // Keep only last 60 frames
+      if (fpsFramesRef.current.length > 60) {
+        fpsFramesRef.current.shift()
+      }
+      if (fpsFramesRef.current.length > 1) {
+        const elapsed = fpsFramesRef.current[fpsFramesRef.current.length - 1] - fpsFramesRef.current[0]
+        const calculatedFps = Math.round(((fpsFramesRef.current.length - 1) / elapsed) * 1000)
+        setFps(calculatedFps)
+      }
+
       const rect = canvas.getBoundingClientRect()
       draw(ctx, rect.width, rect.height, time)
       animationRef.current = requestAnimationFrame(animate)
@@ -258,6 +284,31 @@ export function VisualizationEngine() {
     })
   }, [])
 
+  const toggleFullscreen = useCallback(() => {
+    if (!canvasContainerRef.current) return
+
+    if (!document.fullscreenElement) {
+      canvasContainerRef.current.requestFullscreen().then(() => {
+        setIsFullscreen(true)
+      }).catch(() => {})
+    } else {
+      document.exitFullscreen().then(() => {
+        setIsFullscreen(false)
+      }).catch(() => {})
+    }
+  }, [])
+
+  // Listen for fullscreen changes (e.g., user presses Escape)
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement)
+    }
+    document.addEventListener('fullscreenchange', handleFullscreenChange)
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange)
+    }
+  }, [])
+
   return (
     <section id="visualization" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       {/* Background */}
@@ -277,7 +328,7 @@ export function VisualizationEngine() {
               Visualization Engine
             </span>
           </h2>
-          <p className="text-white/50 text-lg sm:text-xl max-w-2xl mx-auto">
+          <p className="text-white/60 text-lg sm:text-xl max-w-2xl mx-auto">
             Real-time rendering powered by web technologies
           </p>
         </motion.div>
@@ -295,21 +346,89 @@ export function VisualizationEngine() {
               backgroundColor: 'rgba(255,255,255,0.03)',
               backdropFilter: 'blur(12px)',
               borderColor: 'rgba(0, 212, 255, 0.12)',
+              boxShadow: '0 0 0 1px rgba(0, 212, 255, 0.08), 0 0 60px -15px rgba(0, 212, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
             }}
           >
             <CardContent className="p-0">
-              {/* Canvas */}
-              <canvas
-                ref={canvasRef}
-                className="w-full h-[300px] sm:h-[400px] block"
-                style={{ imageRendering: 'auto' }}
-              />
+              {/* Canvas with premium frame */}
+              <div ref={canvasContainerRef} className="relative bg-black">
+                {/* Top accent border */}
+                <div
+                  className="absolute top-0 left-0 right-0 h-[2px] z-10 pointer-events-none"
+                  style={{
+                    background: 'linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4), rgba(139, 92, 246, 0.4), transparent)',
+                  }}
+                />
+
+                {/* Canvas */}
+                <canvas
+                  ref={canvasRef}
+                  className="w-full h-[300px] sm:h-[400px] block"
+                  style={{ imageRendering: 'auto' }}
+                />
+
+                {/* FPS Counter */}
+                <div
+                  className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold pointer-events-none"
+                  style={{
+                    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+                    backdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    color: fps >= 55 ? '#10b981' : fps >= 30 ? '#f59e0b' : '#ef4444',
+                  }}
+                >
+                  <span
+                    className="w-1.5 h-1.5 rounded-full"
+                    style={{
+                      backgroundColor: fps >= 55 ? '#10b981' : fps >= 30 ? '#f59e0b' : '#ef4444',
+                    }}
+                  />
+                  {fps} FPS
+                </div>
+
+                {/* Fullscreen button */}
+                <button
+                  onClick={toggleFullscreen}
+                  className="absolute top-3 right-3 z-10 w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200"
+                  style={{
+                    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+                    backdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    color: 'rgba(255, 255, 255, 0.6)',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = 'rgba(0, 212, 255, 0.15)'
+                    e.currentTarget.style.borderColor = 'rgba(0, 212, 255, 0.3)'
+                    e.currentTarget.style.color = '#00d4ff'
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.5)'
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)'
+                    e.currentTarget.style.color = 'rgba(255, 255, 255, 0.6)'
+                  }}
+                  title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+                >
+                  {isFullscreen ? (
+                    <Minimize2 className="w-3.5 h-3.5" />
+                  ) : (
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  )}
+                </button>
+
+                {/* Bottom vignette/frame effect */}
+                <div
+                  className="absolute bottom-0 left-0 right-0 h-12 pointer-events-none z-10"
+                  style={{
+                    background: 'linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent)',
+                  }}
+                />
+              </div>
 
               {/* Controls */}
               <div className="p-4 sm:p-6 space-y-5 border-t border-white/5">
                 {/* Speed Slider */}
                 <div className="flex items-center gap-4">
-                  <span className="text-xs text-white/50 font-medium w-12 shrink-0">Speed</span>
+                  <span className="text-xs text-white/60 font-medium w-12 shrink-0">Speed</span>
                   <Slider
                     value={[speed]}
                     onValueChange={([v]) => setSpeed(v)}
@@ -379,7 +498,7 @@ export function VisualizationEngine() {
           </Card>
         </motion.div>
 
-        {/* Tech Stack Badges */}
+        {/* Tech Stack Badges - with glow effects */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -393,10 +512,11 @@ export function VisualizationEngine() {
               <Badge
                 key={badge.label}
                 variant="outline"
-                className="text-[11px] px-3 py-1 font-medium border-0"
+                className="text-[11px] px-3 py-1 font-medium border-0 transition-all duration-300 hover:scale-105"
                 style={{
                   backgroundColor: `rgba(${rgb}, 0.1)`,
                   color: badge.color,
+                  boxShadow: `0 0 12px -4px rgba(${rgb}, 0.25)`,
                 }}
               >
                 {badge.label}
@@ -405,44 +525,69 @@ export function VisualizationEngine() {
           })}
         </motion.div>
 
-        {/* Feature Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-8"
-        >
-          {features.map((feature, idx) => {
-            const Icon = feature.icon
-            const colors = ['#00d4ff', '#8b5cf6', '#10b981', '#ff6b35', '#ec4899', '#f59e0b']
-            const color = colors[idx % colors.length]
-            const rgb = hexToRgb(color)
-            return (
-              <Card
-                key={feature.label}
-                className="group overflow-hidden transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  backgroundColor: 'rgba(255,255,255,0.02)',
-                  backdropFilter: 'blur(8px)',
-                  borderColor: `rgba(${rgb}, 0.1)`,
-                }}
-              >
-                <CardContent className="p-4 flex flex-col items-center text-center gap-2">
-                  <div
-                    className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110"
-                    style={{ backgroundColor: `rgba(${rgb}, 0.12)` }}
+        {/* Feature Grid - improved spacing with descriptions and tooltips */}
+        <TooltipProvider delayDuration={200}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-10"
+          >
+            {features.map((feature, idx) => {
+              const Icon = feature.icon
+              const colors = ['#00d4ff', '#8b5cf6', '#10b981', '#ff6b35', '#ec4899', '#f59e0b']
+              const color = colors[idx % colors.length]
+              const rgb = hexToRgb(color)
+              return (
+                <Tooltip key={feature.label}>
+                  <TooltipTrigger asChild>
+                    <Card
+                      className="group overflow-hidden transition-all duration-300 hover:-translate-y-1 cursor-default"
+                      style={{
+                        backgroundColor: 'rgba(255,255,255,0.02)',
+                        backdropFilter: 'blur(8px)',
+                        borderColor: `rgba(${rgb}, 0.1)`,
+                      }}
+                    >
+                      <CardContent className="p-4 flex flex-col items-center text-center gap-2.5">
+                        <div
+                          className="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110"
+                          style={{
+                            backgroundColor: `rgba(${rgb}, 0.12)`,
+                            boxShadow: `0 0 0 0 rgba(${rgb}, 0)`,
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.boxShadow = `0 0 16px -4px rgba(${rgb}, 0.4)`
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.boxShadow = `0 0 0 0 rgba(${rgb}, 0)`
+                          }}
+                        >
+                          <Icon className="w-5 h-5" style={{ color }} />
+                        </div>
+                        <div>
+                          <span className="text-xs font-semibold text-white/70 group-hover:text-white/90 transition-colors duration-300 leading-tight block">
+                            {feature.label}
+                          </span>
+                          <span className="text-[10px] text-white/40 group-hover:text-white/55 transition-colors duration-300 leading-tight block mt-0.5">
+                            {feature.description}
+                          </span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </TooltipTrigger>
+                  <TooltipContent
+                    side="top"
+                    className="bg-gray-900/95 backdrop-blur-sm border-white/10 text-white/80 text-xs"
                   >
-                    <Icon className="w-4 h-4" style={{ color }} />
-                  </div>
-                  <span className="text-[11px] font-medium text-white/60 group-hover:text-white/80 transition-colors duration-300 leading-tight">
-                    {feature.label}
-                  </span>
-                </CardContent>
-              </Card>
-            )
-          })}
-        </motion.div>
+                    {feature.description}
+                  </TooltipContent>
+                </Tooltip>
+              )
+            })}
+          </motion.div>
+        </TooltipProvider>
       </div>
     </section>
   )

@@ -15,50 +15,60 @@ import { CloudSection } from '@/components/universe/cloud-section'
 import { ValidationSection } from '@/components/universe/validation-section'
 import { ReportGenerator } from '@/components/universe/report-generator'
 import { NBodySimulation } from '@/components/universe/nbody-simulation'
+import { WaveSimulation } from '@/components/universe/wave-simulation'
 import { LongTermVision } from '@/components/universe/long-term-vision'
+import { MilestonesTimeline } from '@/components/universe/milestones-timeline'
 import { SectionDivider } from '@/components/universe/section-divider'
 import { Footer } from '@/components/universe/footer'
+import { CosmicSettingsProvider, CosmicSettingsPanel } from '@/components/universe/cosmic-settings'
 
 export default function Home() {
   return (
-    <StarField>
-      <Navbar />
-      <main className="min-h-screen flex flex-col">
-        <HeroSection />
-        <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
-        <PhilosophySection />
-        <SectionDivider color1="#8b5cf6" color2="#ec4899" />
-        <SimulationQuickStart />
-        <SectionDivider color1="#ec4899" color2="#00d4ff" />
-        <SavedSimulations />
-        <SectionDivider color1="#00d4ff" color2="#ff6b35" />
-        <DomainsSection />
-        <SectionDivider color1="#ff6b35" color2="#10b981" />
-        <FidelityModes />
-        <SectionDivider color1="#10b981" color2="#00d4ff" />
-        <AIAgents />
-        <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
-        <ResearchAssistant />
-        <SectionDivider color1="#8b5cf6" color2="#f59e0b" />
-        <EquationStudio />
-        <SectionDivider color1="#f59e0b" color2="#10b981" />
-        <ResearchWorkspace />
-        <SectionDivider color1="#10b981" color2="#00d4ff" />
-        <VisualizationEngine />
-        <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
-        <CloudSection />
-        <SectionDivider color1="#8b5cf6" color2="#ff6b35" />
-        <ValidationSection />
-        <SectionDivider color1="#ff6b35" color2="#ec4899" />
-        <ReportGenerator />
-        <SectionDivider color1="#ec4899" color2="#10b981" />
-        <NBodySimulation />
-        <SectionDivider color1="#10b981" color2="#00d4ff" />
-        <LongTermVision />
-        <div className="mt-auto">
-          <Footer />
-        </div>
-      </main>
-    </StarField>
+    <CosmicSettingsProvider>
+      <StarField>
+        <Navbar />
+        <main className="min-h-screen flex flex-col">
+          <HeroSection />
+          <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
+          <PhilosophySection />
+          <SectionDivider color1="#8b5cf6" color2="#ec4899" />
+          <SimulationQuickStart />
+          <SectionDivider color1="#ec4899" color2="#00d4ff" />
+          <SavedSimulations />
+          <SectionDivider color1="#00d4ff" color2="#ff6b35" />
+          <DomainsSection />
+          <SectionDivider color1="#ff6b35" color2="#10b981" />
+          <FidelityModes />
+          <SectionDivider color1="#10b981" color2="#00d4ff" />
+          <AIAgents />
+          <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
+          <ResearchAssistant />
+          <SectionDivider color1="#8b5cf6" color2="#f59e0b" />
+          <EquationStudio />
+          <SectionDivider color1="#f59e0b" color2="#10b981" />
+          <ResearchWorkspace />
+          <SectionDivider color1="#10b981" color2="#00d4ff" />
+          <VisualizationEngine />
+          <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
+          <CloudSection />
+          <SectionDivider color1="#8b5cf6" color2="#ff6b35" />
+          <ValidationSection />
+          <SectionDivider color1="#ff6b35" color2="#ec4899" />
+          <ReportGenerator />
+          <SectionDivider color1="#ec4899" color2="#10b981" />
+          <NBodySimulation />
+          <SectionDivider color1="#10b981" color2="#00d4ff" />
+          <WaveSimulation />
+          <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
+          <LongTermVision />
+          <SectionDivider color1="#00d4ff" color2="#ec4899" />
+          <MilestonesTimeline />
+          <div className="mt-auto">
+            <Footer />
+          </div>
+        </main>
+        <CosmicSettingsPanel />
+      </StarField>
+    </CosmicSettingsProvider>
   )
 }
