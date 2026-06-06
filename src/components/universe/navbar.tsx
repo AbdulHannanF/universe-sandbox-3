@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { Orbit, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { ThemeToggle } from '@/components/universe/theme-toggle'
 import {
   Sheet,
   SheetTrigger,
@@ -27,6 +28,8 @@ const NAV_LINKS = [
   { label: 'Elements', href: '#periodic-table' },
   { label: 'Lorenz', href: '#lorenz-sim' },
   { label: 'Fractal', href: '#fractal-explorer' },
+  { label: 'Pendulum', href: '#double-pendulum' },
+  { label: 'Life', href: '#game-of-life' },
   { label: 'Community', href: '#community' },
   { label: 'Timeline', href: '#milestones' },
   { label: 'Vision', href: '#vision' },
@@ -169,8 +172,14 @@ export function Navbar() {
           })}
         </div>
 
+        {/* Desktop Right Actions */}
+        <div className="hidden lg:flex items-center gap-2">
+          <ThemeToggle />
+        </div>
+
         {/* Mobile Menu */}
-        <div className="lg:hidden">
+        <div className="lg:hidden flex items-center gap-2">
+          <ThemeToggle />
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button

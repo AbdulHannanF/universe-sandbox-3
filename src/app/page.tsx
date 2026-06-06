@@ -20,6 +20,8 @@ import { WaveSimulation } from '@/components/universe/wave-simulation'
 import { FluidSimulation } from '@/components/universe/fluid-simulation'
 import { LorenzAttractor } from '@/components/universe/lorenz-attractor'
 import { MandelbrotExplorer } from '@/components/universe/mandelbrot-explorer'
+import { DoublePendulum } from '@/components/universe/double-pendulum'
+import { GameOfLife } from '@/components/universe/game-of-life'
 import { CommunityDashboard } from '@/components/universe/community-dashboard'
 import { PeriodicTable } from '@/components/universe/periodic-table'
 import { LongTermVision } from '@/components/universe/long-term-vision'
@@ -80,6 +82,10 @@ export default function Home() {
           <SectionDivider color1="#8b5cf6" color2="#ec4899" />
           <MandelbrotExplorer />
           <SectionDivider color1="#ec4899" color2="#ff6b35" />
+          <DoublePendulum />
+          <SectionDivider color1="#ff6b35" color2="#10b981" />
+          <GameOfLife />
+          <SectionDivider color1="#10b981" color2="#ec4899" />
           <CommunityDashboard />
           <SectionDivider color1="#ff6b35" color2="#8b5cf6" />
           <LongTermVision />
