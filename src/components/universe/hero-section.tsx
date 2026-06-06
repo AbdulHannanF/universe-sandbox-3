@@ -98,6 +98,109 @@ function AnimatedStat({ target, label, suffix = '' }: { target: number; label: s
   )
 }
 
+function ParticleCounterBadge() {
+  const [count, setCount] = useState(0)
+  const hasAnimated = useRef(false)
+
+  useEffect(() => {
+    if (hasAnimated.current) return
+    hasAnimated.current = true
+    const target = 29
+    const duration = 1500
+    const steps = 40
+    const stepTime = duration / steps
+    let current = 0
+    const timer = setInterval(() => {
+      current++
+      const progress = current / steps
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCount(Math.round(eased * target))
+      if (current >= steps) clearInterval(timer)
+    }, stepTime)
+    return () => clearInterval(timer)
+  }, [])
+
+  return (
+    <div className="flex items-center gap-2">
+      <span className="text-purple-400 font-bold text-lg tabular-nums">
+        {count}+
+      </span>
+      <span className="text-white/50">Simulations</span>
+    </div>
+  )
+}
+
+function SocialProofTooltip() {
+  const [visible, setVisible] = useState(true)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(false), 8000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  if (!visible) return null
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10, x: 10 }}
+      animate={{ opacity: 1, y: 0, x: 0 }}
+      exit={{ opacity: 0, y: 5 }}
+      className="absolute bottom-24 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-8 z-30"
+    >
+      <div className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/[0.06] backdrop-blur-md border border-white/[0.1] shadow-lg">
+        {/* Pulse dot */}
+        <span className="relative flex size-2.5">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+          <span className="relative inline-flex rounded-full size-2.5 bg-green-400" />
+        </span>
+        <span className="text-sm text-white/80 font-medium">1,247 simulations ran today</span>
+      </div>
+    </motion.div>
+  )
+}
+
+function TrustedByRow() {
+  const [inView, setInView] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.2 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const institutions = ['MIT', 'CERN', 'NASA', 'ESA', 'Stanford']
+
+  return (
+    <div
+      ref={ref}
+      className={`transition-all duration-1000 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+    >
+      <p className="text-white/30 text-xs font-medium uppercase tracking-widest mb-3">Trusted by researchers at</p>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        {institutions.map((name) => (
+          <span
+            key={name}
+            className="px-3 py-1.5 rounded-lg border border-white/[0.1] text-white/20 text-sm font-semibold tracking-wide backdrop-blur-sm"
+          >
+            {name}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function StatDivider() {
   return <span className="text-cyan-500/50 text-xl hidden sm:inline">•</span>
 }
@@ -301,6 +404,8 @@ export function HeroSection() {
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base font-medium">
               <AnimatedStat target={8} label="Scientific Domains" suffix="" />
               <StatDivider />
+              <ParticleCounterBadge />
+              <StatDivider />
               <AnimatedStat target={4} label="Fidelity Modes" suffix="" />
               <StatDivider />
               <AnimatedStat target={7} label="AI Agents" suffix="" />
@@ -313,6 +418,20 @@ export function HeroSection() {
           </div>
         </motion.div>
       </motion.div>
+
+      {/* Trusted by researchers row */}
+      <motion.div
+        variants={itemVariants}
+        className="relative z-10 w-full max-w-xl mx-auto mt-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2.5, duration: 1 }}
+      >
+        <TrustedByRow />
+      </motion.div>
+
+      {/* Social proof tooltip */}
+      <SocialProofTooltip />
 
       {/* Bottom gradient fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent z-10" />

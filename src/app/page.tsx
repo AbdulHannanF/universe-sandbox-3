@@ -21,7 +21,9 @@ import { FluidSimulation } from '@/components/universe/fluid-simulation'
 import { LorenzAttractor } from '@/components/universe/lorenz-attractor'
 import { MandelbrotExplorer } from '@/components/universe/mandelbrot-explorer'
 import { DoublePendulum } from '@/components/universe/double-pendulum'
+import { ThreeBody } from '@/components/universe/three-body'
 import { GameOfLife } from '@/components/universe/game-of-life'
+import { ReactionDiffusion } from '@/components/universe/reaction-diffusion'
 import { CommunityDashboard } from '@/components/universe/community-dashboard'
 import { PeriodicTable } from '@/components/universe/periodic-table'
 import { LongTermVision } from '@/components/universe/long-term-vision'
@@ -32,6 +34,7 @@ import { CosmicSettingsProvider, CosmicSettingsPanel } from '@/components/univer
 import { AmbientSoundscape } from '@/components/universe/ambient-soundscape'
 import { ScrollProgress } from '@/components/universe/scroll-progress'
 import { KeyboardShortcuts } from '@/components/universe/keyboard-shortcuts'
+import { LazySection } from '@/components/universe/lazy-section'
 
 export default function Home() {
   return (
@@ -40,6 +43,7 @@ export default function Home() {
         <Navbar />
         <ScrollProgress />
         <main className="min-h-screen flex flex-col">
+          {/* Above-the-fold sections: static, no lazy loading */}
           <HeroSection />
           <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
           <PhilosophySection />
@@ -53,44 +57,92 @@ export default function Home() {
           <FidelityModes />
           <SectionDivider color1="#10b981" color2="#00d4ff" />
           <AIAgents />
-          <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
-          <ResearchAssistant />
-          <SectionDivider color1="#8b5cf6" color2="#f59e0b" />
-          <EquationStudio />
-          <SectionDivider color1="#f59e0b" color2="#10b981" />
-          <ResearchWorkspace />
-          <SectionDivider color1="#10b981" color2="#00d4ff" />
-          <VisualizationEngine />
-          <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
-          <CloudSection />
-          <SectionDivider color1="#8b5cf6" color2="#ff6b35" />
-          <ValidationSection />
-          <SectionDivider color1="#ff6b35" color2="#ec4899" />
-          <ReportGenerator />
-          <SectionDivider color1="#ec4899" color2="#10b981" />
-          <NBodySimulation />
-          <SectionDivider color1="#10b981" color2="#ff6b35" />
-          <HeatSimulation />
-          <SectionDivider color1="#ff6b35" color2="#00d4ff" />
-          <WaveSimulation />
-          <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
-          <PeriodicTable />
-          <SectionDivider color1="#8b5cf6" color2="#00d4aa" />
-          <FluidSimulation />
-          <SectionDivider color1="#8b5cf6" color2="#00d4ff" />
-          <LorenzAttractor />
-          <SectionDivider color1="#8b5cf6" color2="#ec4899" />
-          <MandelbrotExplorer />
-          <SectionDivider color1="#ec4899" color2="#ff6b35" />
-          <DoublePendulum />
-          <SectionDivider color1="#ff6b35" color2="#10b981" />
-          <GameOfLife />
-          <SectionDivider color1="#10b981" color2="#ec4899" />
-          <CommunityDashboard />
-          <SectionDivider color1="#ff6b35" color2="#8b5cf6" />
-          <LongTermVision />
-          <SectionDivider color1="#00d4ff" color2="#ec4899" />
-          <MilestonesTimeline />
+
+          {/* Below-fold sections: lazy loaded with IntersectionObserver */}
+          <LazySection>
+            <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
+            <ResearchAssistant />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#8b5cf6" color2="#f59e0b" />
+            <EquationStudio />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#f59e0b" color2="#10b981" />
+            <ResearchWorkspace />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#10b981" color2="#00d4ff" />
+            <VisualizationEngine />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
+            <CloudSection />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#8b5cf6" color2="#ff6b35" />
+            <ValidationSection />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#ff6b35" color2="#ec4899" />
+            <ReportGenerator />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#ec4899" color2="#10b981" />
+            <NBodySimulation />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#10b981" color2="#ff6b35" />
+            <HeatSimulation />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#ff6b35" color2="#00d4ff" />
+            <WaveSimulation />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
+            <PeriodicTable />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#8b5cf6" color2="#00d4aa" />
+            <FluidSimulation />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#8b5cf6" color2="#00d4ff" />
+            <LorenzAttractor />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#8b5cf6" color2="#ec4899" />
+            <MandelbrotExplorer />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#ec4899" color2="#ff6b35" />
+            <DoublePendulum />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#ec4899" color2="#8b5cf6" />
+            <ThreeBody />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#8b5cf6" color2="#10b981" />
+            <ReactionDiffusion />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#10b981" color2="#f59e0b" />
+            <GameOfLife />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#10b981" color2="#ec4899" />
+            <CommunityDashboard />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#ff6b35" color2="#8b5cf6" />
+            <LongTermVision />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#00d4ff" color2="#ec4899" />
+            <MilestonesTimeline />
+          </LazySection>
           <div className="mt-auto">
             <Footer />
           </div>

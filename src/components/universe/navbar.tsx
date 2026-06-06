@@ -29,6 +29,8 @@ const NAV_LINKS = [
   { label: 'Lorenz', href: '#lorenz-sim' },
   { label: 'Fractal', href: '#fractal-explorer' },
   { label: 'Pendulum', href: '#double-pendulum' },
+  { label: 'Three-Body', href: '#three-body' },
+  { label: 'Rx-Diffusion', href: '#reaction-diffusion' },
   { label: 'Life', href: '#game-of-life' },
   { label: 'Community', href: '#community' },
   { label: 'Timeline', href: '#milestones' },
