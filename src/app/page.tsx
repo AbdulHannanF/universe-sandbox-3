@@ -19,6 +19,7 @@ import { HeatSimulation } from '@/components/universe/heat-simulation'
 import { WaveSimulation } from '@/components/universe/wave-simulation'
 import { FluidSimulation } from '@/components/universe/fluid-simulation'
 import { LorenzAttractor } from '@/components/universe/lorenz-attractor'
+import { MandelbrotExplorer } from '@/components/universe/mandelbrot-explorer'
 import { CommunityDashboard } from '@/components/universe/community-dashboard'
 import { PeriodicTable } from '@/components/universe/periodic-table'
 import { LongTermVision } from '@/components/universe/long-term-vision'
@@ -26,6 +27,7 @@ import { MilestonesTimeline } from '@/components/universe/milestones-timeline'
 import { SectionDivider } from '@/components/universe/section-divider'
 import { Footer } from '@/components/universe/footer'
 import { CosmicSettingsProvider, CosmicSettingsPanel } from '@/components/universe/cosmic-settings'
+import { AmbientSoundscape } from '@/components/universe/ambient-soundscape'
 import { ScrollProgress } from '@/components/universe/scroll-progress'
 import { KeyboardShortcuts } from '@/components/universe/keyboard-shortcuts'
 
@@ -76,8 +78,10 @@ export default function Home() {
           <SectionDivider color1="#8b5cf6" color2="#00d4ff" />
           <LorenzAttractor />
           <SectionDivider color1="#8b5cf6" color2="#ec4899" />
-          <CommunityDashboard />
+          <MandelbrotExplorer />
           <SectionDivider color1="#ec4899" color2="#ff6b35" />
+          <CommunityDashboard />
+          <SectionDivider color1="#ff6b35" color2="#8b5cf6" />
           <LongTermVision />
           <SectionDivider color1="#00d4ff" color2="#ec4899" />
           <MilestonesTimeline />
@@ -86,6 +90,7 @@ export default function Home() {
           </div>
         </main>
         <CosmicSettingsPanel />
+        <AmbientSoundscape />
         <KeyboardShortcuts />
       </StarField>
     </CosmicSettingsProvider>

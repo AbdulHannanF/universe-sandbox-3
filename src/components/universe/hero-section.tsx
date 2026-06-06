@@ -122,7 +122,7 @@ export function HeroSection() {
 
     const initStars = () => {
       stars.length = 0
-      for (let i = 0; i < 120; i++) {
+      for (let i = 0; i < 200; i++) {
         stars.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
@@ -135,7 +135,40 @@ export function HeroSection() {
 
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      // Draw nebula glow clouds
+      const time = Date.now() * 0.0005
+      for (let i = 0; i < 3; i++) {
+        const cx = canvas.width * (0.3 + i * 0.2) + Math.sin(time + i) * 50
+        const cy = canvas.height * (0.3 + i * 0.15) + Math.cos(time * 0.7 + i) * 30
+        const radius = 200 + Math.sin(time * 0.5 + i * 2) * 30
+        const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius)
+        if (i === 0) {
+          gradient.addColorStop(0, 'rgba(0, 212, 255, 0.03)')
+          gradient.addColorStop(1, 'transparent')
+        } else if (i === 1) {
+          gradient.addColorStop(0, 'rgba(139, 92, 246, 0.025)')
+          gradient.addColorStop(1, 'transparent')
+        } else {
+          gradient.addColorStop(0, 'rgba(236, 72, 153, 0.02)')
+          gradient.addColorStop(1, 'transparent')
+        }
+        ctx.fillStyle = gradient
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+      }
+
+      // Draw stars with glow
       for (const star of stars) {
+        // Star glow
+        if (star.radius > 1) {
+          const glowGradient = ctx.createRadialGradient(star.x, star.y, 0, star.x, star.y, star.radius * 4)
+          glowGradient.addColorStop(0, `rgba(200, 220, 255, ${star.alpha * 0.3})`)
+          glowGradient.addColorStop(1, 'transparent')
+          ctx.fillStyle = glowGradient
+          ctx.fillRect(star.x - star.radius * 4, star.y - star.radius * 4, star.radius * 8, star.radius * 8)
+        }
+
+        // Star core
         ctx.beginPath()
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2)
         ctx.fillStyle = `rgba(200, 220, 255, ${star.alpha})`

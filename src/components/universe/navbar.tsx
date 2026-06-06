@@ -26,6 +26,7 @@ const NAV_LINKS = [
   { label: 'Waves', href: '#wave-sim' },
   { label: 'Elements', href: '#periodic-table' },
   { label: 'Lorenz', href: '#lorenz-sim' },
+  { label: 'Fractal', href: '#fractal-explorer' },
   { label: 'Community', href: '#community' },
   { label: 'Timeline', href: '#milestones' },
   { label: 'Vision', href: '#vision' },

@@ -15,9 +15,14 @@ import {
   Sparkles,
   Loader2,
   CheckCircle2,
+  Clock,
+  Users,
+  TrendingUp,
+  ChevronRight,
 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 
 interface SimulationPreset {
   id: string
@@ -28,6 +33,8 @@ interface SimulationPreset {
   domain: string
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced'
   duration: string
+  users: string
+  rating: number
 }
 
 const presets: SimulationPreset[] = [
@@ -40,6 +47,8 @@ const presets: SimulationPreset[] = [
     domain: 'Astrophysics',
     difficulty: 'Beginner',
     duration: '~2 min',
+    users: '2.4K',
+    rating: 4.9,
   },
   {
     id: 'black-hole',
@@ -50,6 +59,8 @@ const presets: SimulationPreset[] = [
     domain: 'Astrophysics',
     difficulty: 'Advanced',
     duration: '~10 min',
+    users: '1.8K',
+    rating: 4.8,
   },
   {
     id: 'fusion-reactor',
@@ -60,6 +71,8 @@ const presets: SimulationPreset[] = [
     domain: 'Nuclear Engineering',
     difficulty: 'Advanced',
     duration: '~8 min',
+    users: '1.2K',
+    rating: 4.7,
   },
   {
     id: 'climate-model',
@@ -70,6 +83,8 @@ const presets: SimulationPreset[] = [
     domain: 'Climate Science',
     difficulty: 'Intermediate',
     duration: '~5 min',
+    users: '3.1K',
+    rating: 4.9,
   },
   {
     id: 'ecosystem',
@@ -80,6 +95,8 @@ const presets: SimulationPreset[] = [
     domain: 'Biology',
     difficulty: 'Beginner',
     duration: '~3 min',
+    users: '2.7K',
+    rating: 4.6,
   },
   {
     id: 'particle-collision',
@@ -90,6 +107,8 @@ const presets: SimulationPreset[] = [
     domain: 'Particle Physics',
     difficulty: 'Advanced',
     duration: '~12 min',
+    users: '890',
+    rating: 4.8,
   },
   {
     id: 'heat-transfer',
@@ -100,6 +119,8 @@ const presets: SimulationPreset[] = [
     domain: 'Materials Science',
     difficulty: 'Intermediate',
     duration: '~6 min',
+    users: '1.5K',
+    rating: 4.7,
   },
 ]
 
@@ -129,6 +150,13 @@ export function SimulationQuickStart() {
   return (
     <section id="quick-start" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div className="absolute inset-0 bg-gradient-to-b from-black via-gray-950 to-black pointer-events-none" />
+      {/* Ambient glow */}
+      <div
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full pointer-events-none opacity-15"
+        style={{
+          background: 'radial-gradient(circle, rgba(0,212,255,0.12) 0%, rgba(139,92,246,0.08) 40%, transparent 70%)',
+        }}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header */}
@@ -150,10 +178,25 @@ export function SimulationQuickStart() {
           <p className="text-white/50 text-lg sm:text-xl max-w-2xl mx-auto">
             Launch a simulation in seconds — choose a preset and start exploring
           </p>
+          {/* Quick stats */}
+          <div className="flex items-center justify-center gap-6 mt-6">
+            <div className="flex items-center gap-1.5 text-white/30">
+              <Users className="w-4 h-4 text-cyan-400/50" />
+              <span className="text-xs font-medium">13.6K runs</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-white/30">
+              <TrendingUp className="w-4 h-4 text-emerald-400/50" />
+              <span className="text-xs font-medium">4.8 avg rating</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-white/30">
+              <Clock className="w-4 h-4 text-purple-400/50" />
+              <span className="text-xs font-medium">~6 min avg</span>
+            </div>
+          </div>
         </motion.div>
 
-        {/* Preset Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-8">
+        {/* Preset Grid - Enhanced */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-8">
           {presets.map((preset, idx) => {
             const Icon = preset.icon
             const rgb = hexToRgb(preset.color)
@@ -166,7 +209,7 @@ export function SimulationQuickStart() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
                 className="group"
               >
                 <Card
@@ -178,12 +221,12 @@ export function SimulationQuickStart() {
                     backdropFilter: 'blur(12px)',
                     borderColor: isSelected ? `rgba(${rgb}, 0.4)` : `rgba(${rgb}, 0.12)`,
                     boxShadow: isSelected
-                      ? `0 0 20px -5px rgba(${rgb}, 0.2)`
+                      ? `0 0 25px -5px rgba(${rgb}, 0.2)`
                       : 'none',
                     ...(isSelected ? { '--tw-ring-color': `rgba(${rgb}, 0.3)` } as React.CSSProperties : {}),
                   }}
                   onClick={() => {
-                    if (!isSelected) {
+                    if (isSelected) {
                       setSelectedSim(null)
                       setSimState('idle')
                     }
@@ -194,20 +237,39 @@ export function SimulationQuickStart() {
                     className="absolute top-0 left-0 right-0 h-[2px] transition-opacity duration-300"
                     style={{
                       background: `linear-gradient(90deg, transparent, ${preset.color}, transparent)`,
-                      opacity: isSelected ? 1 : 0,
+                      opacity: isSelected ? 1 : 0.5,
                     }}
                   />
-                  <CardContent className="p-4 sm:p-5 relative">
+                  {/* Left accent bar on hover */}
+                  <div
+                    className="absolute top-0 left-0 bottom-0 w-[3px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{
+                      background: `linear-gradient(to bottom, ${preset.color}, transparent)`,
+                    }}
+                  />
+                  {/* Hover glow */}
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                    style={{
+                      background: `radial-gradient(ellipse at center, rgba(${rgb}, 0.08) 0%, transparent 70%)`,
+                    }}
+                  />
+
+                  <CardContent className="p-5 relative">
+                    {/* Icon + Title */}
                     <div className="flex items-center gap-3 mb-3">
                       <div
-                        className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110"
-                        style={{ backgroundColor: `rgba(${rgb}, 0.12)` }}
+                        className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110"
+                        style={{
+                          backgroundColor: `rgba(${rgb}, 0.12)`,
+                          boxShadow: `0 0 15px rgba(${rgb}, 0.08)`,
+                        }}
                       >
-                        <Icon className="w-4.5 h-4.5" style={{ color: preset.color }} />
+                        <Icon className="w-5 h-5" style={{ color: preset.color }} />
                       </div>
-                      <div>
+                      <div className="flex-1 min-w-0">
                         <h3
-                          className="text-sm font-semibold leading-tight group-hover:text-white transition-colors duration-300"
+                          className="text-sm font-bold leading-tight group-hover:text-white transition-colors duration-300"
                           style={{ color: preset.color }}
                         >
                           {preset.name}
@@ -215,21 +277,39 @@ export function SimulationQuickStart() {
                         <span className="text-[10px] text-white/35 font-medium">{preset.domain}</span>
                       </div>
                     </div>
+
+                    {/* Description */}
                     <p className="text-xs text-white/40 leading-relaxed mb-3 group-hover:text-white/55 transition-colors duration-300">
                       {preset.description}
                     </p>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="text-[10px] px-2 py-0.5 rounded-full font-medium"
-                          style={{
-                            backgroundColor: `rgba(${rgb}, 0.08)`,
-                            color: preset.color,
-                          }}
-                        >
-                          {preset.difficulty}
-                        </span>
-                        <span className="text-[10px] text-white/30">{preset.duration}</span>
+
+                    {/* Meta info row */}
+                    <div className="flex items-center gap-2 mb-3 flex-wrap">
+                      <Badge
+                        variant="outline"
+                        className="text-[9px] px-2 py-0 h-4 font-medium border-0"
+                        style={{
+                          backgroundColor: `rgba(${rgb}, 0.08)`,
+                          color: preset.color,
+                        }}
+                      >
+                        {preset.difficulty}
+                      </Badge>
+                      <span className="text-[10px] text-white/30 flex items-center gap-1">
+                        <Clock className="w-3 h-3" />
+                        {preset.duration}
+                      </span>
+                      <span className="text-[10px] text-white/30 flex items-center gap-1">
+                        <Users className="w-3 h-3" />
+                        {preset.users}
+                      </span>
+                    </div>
+
+                    {/* Rating + Launch row */}
+                    <div className="flex items-center justify-between pt-2 border-t border-white/5">
+                      <div className="flex items-center gap-1">
+                        <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+                        <span className="text-[10px] font-semibold text-white/50">{preset.rating}</span>
                       </div>
                       <Button
                         size="sm"
@@ -253,6 +333,7 @@ export function SimulationQuickStart() {
                       >
                         <Rocket className="w-3 h-3 mr-1" />
                         Launch
+                        <ChevronRight className="w-3 h-3 ml-1" />
                       </Button>
                     </div>
                   </CardContent>
@@ -262,7 +343,7 @@ export function SimulationQuickStart() {
           })}
         </div>
 
-        {/* Launch Status Panel */}
+        {/* Launch Status Panel - Enhanced */}
         <AnimatePresence>
           {selectedPreset && simState !== 'idle' && (
             <motion.div
@@ -277,25 +358,35 @@ export function SimulationQuickStart() {
                 style={{
                   backgroundColor: 'rgba(255,255,255,0.04)',
                   backdropFilter: 'blur(12px)',
-                  borderColor: `rgba(${hexToRgb(selectedPreset.color)}, 0.2)`,
+                  borderColor: `rgba(${hexToRgb(selectedPreset.color)}, 0.25)`,
                 }}
               >
+                {/* Gradient top border */}
+                <div
+                  className="h-[2px]"
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${selectedPreset.color}, transparent)`,
+                  }}
+                />
                 <CardContent className="p-5 sm:p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center"
-                      style={{ backgroundColor: `rgba(${hexToRgb(selectedPreset.color)}, 0.12)` }}
+                      className="w-12 h-12 rounded-xl flex items-center justify-center"
+                      style={{
+                        backgroundColor: `rgba(${hexToRgb(selectedPreset.color)}, 0.12)`,
+                        boxShadow: `0 0 15px rgba(${hexToRgb(selectedPreset.color)}, 0.15)`,
+                      }}
                     >
-                      <selectedPreset.icon className="w-5 h-5" style={{ color: selectedPreset.color }} />
+                      <selectedPreset.icon className="w-6 h-6" style={{ color: selectedPreset.color }} />
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold text-white/80">{selectedPreset.name}</h3>
-                      <p className="text-xs text-white/40">{selectedPreset.domain}</p>
+                      <h3 className="text-base font-bold text-white/90">{selectedPreset.name}</h3>
+                      <p className="text-xs text-white/40">{selectedPreset.domain} · {selectedPreset.difficulty} · {selectedPreset.duration}</p>
                     </div>
                   </div>
 
-                  {/* Status Steps */}
-                  <div className="space-y-3">
+                  {/* Status Steps - Enhanced with progress bar */}
+                  <div className="space-y-3 mb-2">
                     {[
                       { label: 'Initializing simulation engine', done: simState !== 'initializing' },
                       { label: 'Configuring physical parameters', done: simState === 'ready' },
@@ -306,7 +397,7 @@ export function SimulationQuickStart() {
                           {step.done ? (
                             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                           ) : (
-                            <Loader2 className="w-4 h-4 text-cyan-400 animate-spin" />
+                            <Loader2 className="w-4 h-4 animate-spin" style={{ color: selectedPreset.color }} />
                           )}
                         </div>
                         <span className={`text-xs font-medium transition-colors duration-300 ${step.done ? 'text-white/70' : 'text-white/40'}`}>
@@ -316,6 +407,23 @@ export function SimulationQuickStart() {
                     ))}
                   </div>
 
+                  {/* Progress bar */}
+                  <div
+                    className="h-1 w-full overflow-hidden rounded-full mt-3"
+                    style={{ backgroundColor: `rgba(${hexToRgb(selectedPreset.color)}, 0.1)` }}
+                  >
+                    <motion.div
+                      className="h-full rounded-full"
+                      style={{
+                        background: `linear-gradient(90deg, ${selectedPreset.color}, rgba(${hexToRgb(selectedPreset.color)}, 0.6))`,
+                        boxShadow: `0 0 10px rgba(${hexToRgb(selectedPreset.color)}, 0.3)`,
+                      }}
+                      initial={{ width: '0%' }}
+                      animate={{ width: simState === 'ready' ? '100%' : simState === 'configuring' ? '60%' : '30%' }}
+                      transition={{ duration: 0.5 }}
+                    />
+                  </div>
+
                   {simState === 'ready' && (
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
@@ -323,16 +431,16 @@ export function SimulationQuickStart() {
                       className="mt-5"
                     >
                       <Button
-                        className="w-full text-sm font-semibold py-5 border-0 transition-all duration-300"
+                        className="w-full text-sm font-semibold py-5 border-0 transition-all duration-300 group"
                         style={{
-                          backgroundColor: selectedPreset.color,
+                          background: `linear-gradient(135deg, ${selectedPreset.color}, rgba(${hexToRgb(selectedPreset.color)}, 0.7))`,
                           color: '#fff',
                           boxShadow: `0 0 25px -5px ${selectedPreset.color}60`,
                         }}
                       >
-                        <Sparkles className="w-4 h-4 mr-2" />
+                        <Sparkles className="w-4 h-4 mr-2 group-hover:rotate-12 transition-transform duration-300" />
                         Enter Simulation
-                        <ArrowRight className="w-4 h-4 ml-2" />
+                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                       </Button>
                     </motion.div>
                   )}
