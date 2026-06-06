@@ -25,6 +25,8 @@ const NAV_LINKS = [
   { label: 'Heat', href: '#heat-sim' },
   { label: 'Waves', href: '#wave-sim' },
   { label: 'Elements', href: '#periodic-table' },
+  { label: 'Lorenz', href: '#lorenz-sim' },
+  { label: 'Community', href: '#community' },
   { label: 'Timeline', href: '#milestones' },
   { label: 'Vision', href: '#vision' },
 ] as const

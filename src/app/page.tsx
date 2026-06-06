@@ -18,6 +18,8 @@ import { NBodySimulation } from '@/components/universe/nbody-simulation'
 import { HeatSimulation } from '@/components/universe/heat-simulation'
 import { WaveSimulation } from '@/components/universe/wave-simulation'
 import { FluidSimulation } from '@/components/universe/fluid-simulation'
+import { LorenzAttractor } from '@/components/universe/lorenz-attractor'
+import { CommunityDashboard } from '@/components/universe/community-dashboard'
 import { PeriodicTable } from '@/components/universe/periodic-table'
 import { LongTermVision } from '@/components/universe/long-term-vision'
 import { MilestonesTimeline } from '@/components/universe/milestones-timeline'
@@ -71,7 +73,11 @@ export default function Home() {
           <PeriodicTable />
           <SectionDivider color1="#8b5cf6" color2="#00d4aa" />
           <FluidSimulation />
+          <SectionDivider color1="#8b5cf6" color2="#00d4ff" />
+          <LorenzAttractor />
           <SectionDivider color1="#8b5cf6" color2="#ec4899" />
+          <CommunityDashboard />
+          <SectionDivider color1="#ec4899" color2="#ff6b35" />
           <LongTermVision />
           <SectionDivider color1="#00d4ff" color2="#ec4899" />
           <MilestonesTimeline />
