@@ -21,12 +21,16 @@ import { MilestonesTimeline } from '@/components/universe/milestones-timeline'
 import { SectionDivider } from '@/components/universe/section-divider'
 import { Footer } from '@/components/universe/footer'
 import { CosmicSettingsProvider, CosmicSettingsPanel } from '@/components/universe/cosmic-settings'
+import { PeriodicTable } from '@/components/universe/periodic-table'
+import { HeatSimulation } from '@/components/universe/heat-simulation'
+import { ScrollProgress } from '@/components/universe/scroll-progress'
 
 export default function Home() {
   return (
     <CosmicSettingsProvider>
       <StarField>
         <Navbar />
+        <ScrollProgress />
         <main className="min-h-screen flex flex-col">
           <HeroSection />
           <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
@@ -57,9 +61,13 @@ export default function Home() {
           <ReportGenerator />
           <SectionDivider color1="#ec4899" color2="#10b981" />
           <NBodySimulation />
-          <SectionDivider color1="#10b981" color2="#00d4ff" />
+          <SectionDivider color1="#10b981" color2="#ff6b35" />
+          <HeatSimulation />
+          <SectionDivider color1="#ff6b35" color2="#00d4ff" />
           <WaveSimulation />
           <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
+          <PeriodicTable />
+          <SectionDivider color1="#8b5cf6" color2="#ec4899" />
           <LongTermVision />
           <SectionDivider color1="#00d4ff" color2="#ec4899" />
           <MilestonesTimeline />

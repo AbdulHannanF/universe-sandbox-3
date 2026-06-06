@@ -16,6 +16,7 @@ import {
   Telescope,
   Brain,
   Sparkles,
+  ArrowRight,
 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 
@@ -183,7 +184,7 @@ function TimelineLine({ containerRef }: { containerRef: React.RefObject<HTMLDivE
         }}
       />
 
-      {/* Pulse overlay */}
+      {/* Pulse overlay - wider glow band */}
       <motion.div
         className="absolute left-0 right-0 h-24 blur-md opacity-40"
         style={{
@@ -191,6 +192,17 @@ function TimelineLine({ containerRef }: { containerRef: React.RefObject<HTMLDivE
         }}
         animate={{ top: ['0%', '100%'] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
+      />
+
+      {/* Animated bright dot traveling along the line */}
+      <motion.div
+        className="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full"
+        style={{
+          background: '#00d4ff',
+          boxShadow: '0 0 12px 4px rgba(0, 212, 255, 0.6), 0 0 24px 8px rgba(0, 212, 255, 0.3)',
+        }}
+        animate={{ top: ['0%', '100%'] }}
+        transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
       />
     </div>
   )
@@ -205,15 +217,26 @@ function TimelineDot({ color, isCurrent }: { color: string; isCurrent: boolean }
     <div className="relative flex items-center justify-center">
       {/* Outer pulse ring for current year */}
       {isCurrent && (
-        <motion.div
-          className="absolute w-10 h-10 rounded-full"
-          style={{ border: `2px solid rgba(${rgb}, 0.3)` }}
-          animate={{
-            scale: [1, 1.6, 1],
-            opacity: [0.6, 0, 0.6],
-          }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        />
+        <>
+          <motion.div
+            className="absolute w-10 h-10 rounded-full"
+            style={{ border: `2px solid rgba(${rgb}, 0.3)` }}
+            animate={{
+              scale: [1, 1.6, 1],
+              opacity: [0.6, 0, 0.6],
+            }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <motion.div
+            className="absolute w-10 h-10 rounded-full"
+            style={{ border: `1px solid rgba(${rgb}, 0.2)` }}
+            animate={{
+              scale: [1, 2, 1],
+              opacity: [0.4, 0, 0.4],
+            }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+          />
+        </>
       )}
 
       {/* Glow */}
@@ -289,11 +312,14 @@ function MilestoneCard({
         className="w-full group"
       >
         <Card
-          className="relative overflow-hidden transition-all duration-300"
+          className="relative overflow-hidden transition-all duration-300 group-hover:shadow-[0_8px_32px_-8px_rgba(${rgb},0.4)]"
           style={{
-            backgroundColor: isCurrent ? `rgba(${rgb}, 0.06)` : 'rgba(255,255,255,0.03)',
+            backgroundColor: isCurrent ? `rgba(${rgb}, 0.08)` : 'rgba(255,255,255,0.03)',
             backdropFilter: 'blur(16px)',
             borderColor: isCurrent ? `rgba(${rgb}, 0.35)` : `rgba(${rgb}, 0.10)`,
+            boxShadow: isCurrent
+              ? `0 0 40px -10px rgba(${rgb}, 0.25), 0 4px 16px -4px rgba(0,0,0,0.3)`
+              : '0 2px 8px -2px rgba(0,0,0,0.2)',
           }}
         >
           {/* Left border accent */}
@@ -304,11 +330,12 @@ function MilestoneCard({
             }}
           />
 
-          {/* Top accent glow on hover */}
+          {/* Top accent glow on hover - enhanced colored border glow */}
           <div
             className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             style={{
               background: `linear-gradient(90deg, transparent, ${milestone.color}, transparent)`,
+              boxShadow: `0 0 12px rgba(${rgb}, 0.4)`,
             }}
           />
 
@@ -316,7 +343,7 @@ function MilestoneCard({
           <div
             className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
             style={{
-              background: `radial-gradient(ellipse at center, rgba(${rgb}, 0.06) 0%, transparent 70%)`,
+              background: `radial-gradient(ellipse at center, rgba(${rgb}, 0.08) 0%, transparent 70%)`,
             }}
           />
 
@@ -331,68 +358,115 @@ function MilestoneCard({
                   `rgba(${rgb}, 0.5)`,
                   `rgba(${rgb}, 0.2)`,
                 ],
+                boxShadow: [
+                  `0 0 20px rgba(${rgb}, 0.1), inset 0 0 20px rgba(${rgb}, 0.03)`,
+                  `0 0 40px rgba(${rgb}, 0.2), inset 0 0 30px rgba(${rgb}, 0.06)`,
+                  `0 0 20px rgba(${rgb}, 0.1), inset 0 0 20px rgba(${rgb}, 0.03)`,
+                ],
               }}
               transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
             />
           )}
 
-          <CardContent className="p-5 relative">
-            <div className="flex items-start gap-4">
-              {/* Icon */}
-              <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110"
-                style={{ backgroundColor: `rgba(${rgb}, 0.12)` }}
+          <CardContent className="p-6 relative">
+            {/* Year display with dramatic gradient */}
+            <div className="flex items-center gap-3 mb-3">
+              <span
+                className="text-2xl sm:text-3xl font-extrabold tabular-nums tracking-tight"
+                style={{
+                  background: `linear-gradient(135deg, ${milestone.color}, rgba(${rgb}, 0.9), rgba(${rgb}, 0.5))`,
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  filter: isCurrent ? `drop-shadow(0 0 12px rgba(${rgb}, 0.4))` : 'none',
+                }}
               >
-                <Icon className="w-5 h-5" style={{ color: milestone.color }} />
+                {milestone.year}
+              </span>
+
+              {/* Category badge - more prominent */}
+              <span
+                className="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border"
+                style={{
+                  backgroundColor: `rgba(${rgb}, 0.15)`,
+                  color: milestone.color,
+                  borderColor: `rgba(${rgb}, 0.25)`,
+                }}
+              >
+                {milestone.domain}
+              </span>
+
+              {/* CURRENT badge for 2025 */}
+              {isCurrent && (
+                <motion.span
+                  className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border"
+                  style={{
+                    backgroundColor: `rgba(${rgb}, 0.25)`,
+                    color: milestone.color,
+                    borderColor: `rgba(${rgb}, 0.5)`,
+                    boxShadow: `0 0 12px rgba(${rgb}, 0.3)`,
+                  }}
+                  animate={{
+                    boxShadow: [
+                      `0 0 12px rgba(${rgb}, 0.3)`,
+                      `0 0 20px rgba(${rgb}, 0.5)`,
+                      `0 0 12px rgba(${rgb}, 0.3)`,
+                    ],
+                    opacity: [1, 0.7, 1],
+                  }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                >
+                  CURRENT
+                </motion.span>
+              )}
+            </div>
+
+            {/* Divider line between year and content */}
+            <div
+              className="h-px mb-4 group-hover:h-[2px] transition-all duration-300"
+              style={{
+                background: `linear-gradient(90deg, ${milestone.color}, rgba(${rgb}, 0.15), transparent)`,
+              }}
+            />
+
+            <div className="flex items-start gap-4">
+              {/* Icon with glowing background circle */}
+              <div
+                className="relative w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110"
+                style={{
+                  backgroundColor: `rgba(${rgb}, 0.12)`,
+                  boxShadow: `0 0 20px rgba(${rgb}, 0.15), inset 0 0 12px rgba(${rgb}, 0.08)`,
+                }}
+              >
+                {/* Glow ring behind icon */}
+                <div
+                  className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{
+                    boxShadow: `0 0 24px rgba(${rgb}, 0.3), 0 0 48px rgba(${rgb}, 0.15)`,
+                  }}
+                />
+                <Icon className="w-6 h-6 relative z-10" style={{ color: milestone.color }} />
               </div>
 
               <div className="flex-1 min-w-0">
-                {/* Year + Domain */}
-                <div className="flex items-center gap-2.5 mb-1.5">
-                  <span
-                    className="text-xl font-bold tabular-nums"
-                    style={{
-                      background: `linear-gradient(135deg, ${milestone.color}, rgba(${rgb}, 0.7))`,
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                    }}
-                  >
-                    {milestone.year}
-                  </span>
-                  <span
-                    className="text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-full"
-                    style={{
-                      backgroundColor: `rgba(${rgb}, 0.10)`,
-                      color: `rgba(${rgb}, 0.8)`,
-                    }}
-                  >
-                    {milestone.domain}
-                  </span>
-                  {/* "You are here" indicator */}
-                  {isCurrent && (
-                    <motion.span
-                      className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full"
-                      style={{
-                        backgroundColor: `rgba(${rgb}, 0.20)`,
-                        color: milestone.color,
-                      }}
-                      animate={{ opacity: [1, 0.5, 1] }}
-                      transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-                    >
-                      You are here
-                    </motion.span>
-                  )}
-                </div>
-
-                {/* Title */}
-                <h3 className="text-sm font-bold text-white mb-1 group-hover:text-white transition-colors duration-300">
+                {/* Title - enhanced hierarchy */}
+                <h3 className="text-lg font-bold text-white mb-1 group-hover:text-white transition-colors duration-300">
                   {milestone.title}
                 </h3>
 
-                {/* Description */}
-                <p className="text-xs text-white/50 leading-relaxed group-hover:text-white/65 transition-colors duration-300">
+                {/* Description - secondary text */}
+                <p className="text-sm text-white/60 leading-relaxed group-hover:text-white/70 transition-colors duration-300">
                   {milestone.description}
                 </p>
+
+                {/* Read more link - appears on hover */}
+                <div className="mt-2 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <span
+                    className="inline-flex items-center gap-1 text-sm font-medium"
+                    style={{ color: milestone.color }}
+                  >
+                    Read more <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
               </div>
             </div>
           </CardContent>

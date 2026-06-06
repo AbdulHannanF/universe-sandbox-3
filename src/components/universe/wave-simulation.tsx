@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useEffect, useState, useCallback } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   Play,
   Pause,
@@ -14,6 +14,11 @@ import {
   Droplets,
   Info,
   Sparkles,
+  MousePointerClick,
+  ChevronDown,
+  Lightbulb,
+  Target,
+  Crosshair,
 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -106,6 +111,27 @@ function createPresetSources(
   }
 }
 
+// ─── Physics Tips ────────────────────────────────────────────────────────────
+
+const physicsTips = [
+  {
+    title: 'Constructive Interference',
+    content: 'When two waves meet in phase (peaks align), their amplitudes add together, creating brighter regions. This is shown in the bright cyan areas.',
+  },
+  {
+    title: 'Destructive Interference',
+    content: 'When waves meet out of phase (peak meets trough), they cancel out. This creates dark nodes — visible as the dark bands between bright regions.',
+  },
+  {
+    title: 'Double-Slit Experiment',
+    content: 'Try the Double Slit preset to see the classic interference pattern that demonstrated the wave nature of light — bright and dark fringes radiating outward.',
+  },
+  {
+    title: 'Path Difference',
+    content: 'The interference pattern depends on the path difference from each source. Points equidistant from both sources show constructive interference.',
+  },
+]
+
 // ─── Component ───────────────────────────────────────────────────────────────
 
 export function WaveSimulation() {
@@ -123,6 +149,8 @@ export function WaveSimulation() {
   const [hoveredSource, setHoveredSource] = useState<number | null>(null)
   const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null)
   const [addingSource, setAddingSource] = useState(false)
+  const [hoverAmplitude, setHoverAmplitude] = useState<number | null>(null)
+  const [tipsExpanded, setTipsExpanded] = useState(false)
 
   // All refs for animation loop stability
   const sourcesRef = useRef(sources)
@@ -209,6 +237,9 @@ export function WaveSimulation() {
       const xScale = width / renderW
       const yScale = height / renderH
 
+      // Track amplitude at mouse position for tooltip
+      let mPosAmplitude: number | null = null
+
       for (let py = 0; py < renderH; py++) {
         const y = (py + 0.5) * yScale
         for (let px = 0; px < renderW; px++) {
@@ -225,6 +256,11 @@ export function WaveSimulation() {
             totalAmp += amp * dampFactor * Math.sin(k * r - omega * time + srcPhase[s])
           }
 
+          // Check if this pixel is near the mouse position
+          if (mPos && Math.abs(x - mPos.x) < xScale * 2 && Math.abs(y - mPos.y) < yScale * 2) {
+            mPosAmplitude = totalAmp
+          }
+
           const idx = amplitudeToColorIndex(totalAmp, maxPossibleAmp)
           const pIdx = (py * renderW + px) * 4
           data[pIdx] = colorTableR[idx]
@@ -232,6 +268,13 @@ export function WaveSimulation() {
           data[pIdx + 2] = colorTableB[idx]
           data[pIdx + 3] = 255
         }
+      }
+
+      // Update hover amplitude state
+      if (mPos && srcs.length > 0) {
+        setHoverAmplitude(mPosAmplitude)
+      } else {
+        setHoverAmplitude(null)
       }
 
       offCtx.putImageData(imageData, 0, 0)
@@ -255,8 +298,9 @@ export function WaveSimulation() {
       ctx.imageSmoothingQuality = 'high'
       ctx.drawImage(offscreen, 0, 0, width, height)
 
-      // Subtle grid overlay
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.018)'
+      // ── Coordinate grid overlay (more visible when no sources) ──
+      const gridOpacity = srcCount === 0 ? 0.05 : 0.018
+      ctx.strokeStyle = `rgba(255, 255, 255, ${gridOpacity})`
       ctx.lineWidth = 0.5
       const gridSize = 40
       for (let gx = gridSize; gx < width; gx += gridSize) {
@@ -269,6 +313,42 @@ export function WaveSimulation() {
         ctx.beginPath()
         ctx.moveTo(0, gy)
         ctx.lineTo(width, gy)
+        ctx.stroke()
+      }
+
+      // ── Corner crosshairs when no sources ──
+      if (srcCount === 0) {
+        const crossSize = 20
+        const crossPad = 30
+        ctx.strokeStyle = 'rgba(0, 212, 255, 0.15)'
+        ctx.lineWidth = 1
+        // Top-left
+        ctx.beginPath()
+        ctx.moveTo(crossPad, crossPad - crossSize)
+        ctx.lineTo(crossPad, crossPad + crossSize)
+        ctx.moveTo(crossPad - crossSize, crossPad)
+        ctx.lineTo(crossPad + crossSize, crossPad)
+        ctx.stroke()
+        // Top-right
+        ctx.beginPath()
+        ctx.moveTo(width - crossPad, crossPad - crossSize)
+        ctx.lineTo(width - crossPad, crossPad + crossSize)
+        ctx.moveTo(width - crossPad - crossSize, crossPad)
+        ctx.lineTo(width - crossPad + crossSize, crossPad)
+        ctx.stroke()
+        // Bottom-left
+        ctx.beginPath()
+        ctx.moveTo(crossPad, height - crossPad - crossSize)
+        ctx.lineTo(crossPad, height - crossPad + crossSize)
+        ctx.moveTo(crossPad - crossSize, height - crossPad)
+        ctx.lineTo(crossPad + crossSize, height - crossPad)
+        ctx.stroke()
+        // Bottom-right
+        ctx.beginPath()
+        ctx.moveTo(width - crossPad, height - crossPad - crossSize)
+        ctx.lineTo(width - crossPad, height - crossPad + crossSize)
+        ctx.moveTo(width - crossPad - crossSize, height - crossPad)
+        ctx.lineTo(width - crossPad + crossSize, height - crossPad)
         ctx.stroke()
       }
 
@@ -338,6 +418,46 @@ export function WaveSimulation() {
             sx + 14,
             sy + 6
           )
+        }
+      }
+
+      // ── Mini-map in bottom-right corner ──
+      const miniW = 80
+      const miniH = 60
+      const miniX = width - miniW - 12
+      const miniY = height - miniH - 12
+      const miniPad = 4
+
+      // Mini-map background
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.6)'
+      ctx.strokeStyle = 'rgba(0, 212, 255, 0.2)'
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.roundRect(miniX, miniY, miniW, miniH, 4)
+      ctx.fill()
+      ctx.stroke()
+
+      // Mini-map border label
+      ctx.font = '8px ui-monospace, monospace'
+      ctx.textAlign = 'left'
+      ctx.textBaseline = 'top'
+      ctx.fillStyle = 'rgba(0, 212, 255, 0.4)'
+      ctx.fillText('MAP', miniX + miniPad, miniY + miniPad)
+
+      // Draw source dots on mini-map
+      if (srcCount > 0) {
+        for (let s = 0; s < srcCount; s++) {
+          const mapDotX = miniX + miniPad + (srcX[s] / width) * (miniW - miniPad * 2)
+          const mapDotY = miniY + miniPad + 8 + (srcY[s] / height) * (miniH - miniPad * 2 - 8)
+          ctx.fillStyle = 'rgba(0, 212, 255, 0.8)'
+          ctx.beginPath()
+          ctx.arc(mapDotX, mapDotY, 2.5, 0, Math.PI * 2)
+          ctx.fill()
+          // Glow
+          ctx.fillStyle = 'rgba(0, 212, 255, 0.2)'
+          ctx.beginPath()
+          ctx.arc(mapDotX, mapDotY, 5, 0, Math.PI * 2)
+          ctx.fill()
         }
       }
 
@@ -514,6 +634,7 @@ export function WaveSimulation() {
     dragRef.current = null
     setMousePos(null)
     setHoveredSource(null)
+    setHoverAmplitude(null)
   }, [])
 
   // ─── Preset Handler ────────────────────────────────────────────────────────
@@ -600,12 +721,17 @@ export function WaveSimulation() {
                 {sources.length === 0 && (
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="text-center">
-                      <Waves className="w-12 h-12 text-cyan-400/30 mx-auto mb-3" />
-                      <p className="text-white/30 text-sm font-medium">
-                        Click &ldquo;Add Source&rdquo; then click on the canvas to place wave sources
+                      <motion.div
+                        animate={{ y: [0, -8, 0] }}
+                        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                      >
+                        <MousePointerClick className="w-10 h-10 text-cyan-400/40 mx-auto mb-3" />
+                      </motion.div>
+                      <p className="text-white/50 text-base font-medium">
+                        Click on the canvas to add wave sources
                       </p>
-                      <p className="text-white/20 text-xs mt-1">
-                        Or select a preset below
+                      <p className="text-white/30 text-sm mt-1.5">
+                        Or select a preset configuration below
                       </p>
                     </div>
                   </div>
@@ -625,20 +751,50 @@ export function WaveSimulation() {
                     </Badge>
                   </div>
                 )}
+
+                {/* Wave info tooltip on hover */}
+                {mousePos && sources.length > 0 && !addingSource && (
+                  <div
+                    className="absolute pointer-events-none z-20"
+                    style={{
+                      left: Math.min(mousePos.x + 16, 280),
+                      top: Math.max(mousePos.y - 40, 8),
+                    }}
+                  >
+                    <div
+                      className="px-2.5 py-1.5 rounded-md text-xs font-mono"
+                      style={{
+                        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+                        backdropFilter: 'blur(8px)',
+                        border: '1px solid rgba(0, 212, 255, 0.2)',
+                        color: 'rgba(255, 255, 255, 0.8)',
+                      }}
+                    >
+                      <span className="text-cyan-400">
+                        ({Math.round(mousePos.x)}, {Math.round(mousePos.y)})
+                      </span>
+                      {hoverAmplitude !== null && (
+                        <span className="ml-2 text-white/50">
+                          ψ = {hoverAmplitude.toFixed(2)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Controls */}
-              <div className="p-4 sm:p-6 space-y-4 border-t border-white/5">
+              <div className="p-5 sm:p-7 space-y-5 border-t border-white/5">
                 {/* Sliders Row */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
                   {/* Frequency */}
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-white/50 font-medium flex items-center gap-1.5">
-                        <Activity className="w-3.5 h-3.5 text-cyan-400" />
+                      <span className="text-sm text-white/60 font-medium flex items-center gap-2">
+                        <Activity className="w-4 h-4 text-cyan-400" />
                         Frequency
                       </span>
-                      <span className="text-xs text-cyan-400 font-mono">
+                      <span className="text-sm text-cyan-400 font-mono font-medium">
                         {frequency.toFixed(1)} Hz
                       </span>
                     </div>
@@ -652,13 +808,13 @@ export function WaveSimulation() {
                   </div>
 
                   {/* Amplitude */}
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-white/50 font-medium flex items-center gap-1.5">
-                        <Zap className="w-3.5 h-3.5 text-purple-400" />
+                      <span className="text-sm text-white/60 font-medium flex items-center gap-2">
+                        <Zap className="w-4 h-4 text-purple-400" />
                         Amplitude
                       </span>
-                      <span className="text-xs text-purple-400 font-mono">
+                      <span className="text-sm text-purple-400 font-mono font-medium">
                         {amplitude.toFixed(1)}
                       </span>
                     </div>
@@ -672,13 +828,13 @@ export function WaveSimulation() {
                   </div>
 
                   {/* Wave Speed */}
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-white/50 font-medium flex items-center gap-1.5">
-                        <Gauge className="w-3.5 h-3.5 text-green-400" />
+                      <span className="text-sm text-white/60 font-medium flex items-center gap-2">
+                        <Gauge className="w-4 h-4 text-green-400" />
                         Wave Speed
                       </span>
-                      <span className="text-xs text-green-400 font-mono">
+                      <span className="text-sm text-green-400 font-mono font-medium">
                         {waveSpeed}
                       </span>
                     </div>
@@ -695,9 +851,9 @@ export function WaveSimulation() {
                 {/* Toggles & Buttons Row */}
                 <div className="flex flex-wrap items-center gap-3">
                   {/* Damping toggle */}
-                  <div className="flex items-center gap-2 mr-2">
-                    <Droplets className="w-3.5 h-3.5 text-blue-400" />
-                    <span className="text-xs text-white/50 font-medium">Damping</span>
+                  <div className="flex items-center gap-2.5 mr-2">
+                    <Droplets className="w-4 h-4 text-blue-400" />
+                    <span className="text-sm text-white/60 font-medium">Damping</span>
                     <Switch
                       checked={damping}
                       onCheckedChange={setDamping}
@@ -711,17 +867,17 @@ export function WaveSimulation() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className={`text-xs font-medium transition-all duration-200 border-0 ${
+                    className={`text-sm font-medium transition-all duration-300 border-0 ${
                       isRunning
-                        ? 'bg-green-500/20 text-green-400'
-                        : 'bg-white/5 text-white/40 hover:text-white/60'
+                        ? 'bg-green-500/20 text-green-400 hover:bg-green-500/30 hover:shadow-[0_0_16px_rgba(34,197,94,0.2)]'
+                        : 'bg-white/5 text-white/40 hover:text-white/60 hover:bg-white/10'
                     }`}
                     onClick={() => setIsRunning(!isRunning)}
                   >
                     {isRunning ? (
-                      <Pause className="w-3.5 h-3.5 mr-1.5" />
+                      <Pause className="w-4 h-4 mr-2" />
                     ) : (
-                      <Play className="w-3.5 h-3.5 mr-1.5" />
+                      <Play className="w-4 h-4 mr-2" />
                     )}
                     {isRunning ? 'Pause' : 'Play'}
                   </Button>
@@ -730,74 +886,91 @@ export function WaveSimulation() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className={`text-xs font-medium transition-all duration-200 border-0 ${
+                    className={`text-sm font-medium transition-all duration-300 border-0 ${
                       addingSource
-                        ? 'bg-cyan-500/30 text-cyan-300 ring-1 ring-cyan-400/50'
+                        ? 'bg-cyan-500/30 text-cyan-300 ring-1 ring-cyan-400/50 shadow-[0_0_16px_rgba(0,212,255,0.15)]'
                         : sources.length >= 4
                           ? 'bg-white/5 text-white/20 cursor-not-allowed'
-                          : 'bg-cyan-500/15 text-cyan-400 hover:bg-cyan-500/25 hover:text-cyan-300'
+                          : 'bg-cyan-500/15 text-cyan-400 hover:bg-cyan-500/25 hover:text-cyan-300 hover:shadow-[0_0_16px_rgba(0,212,255,0.15)]'
                     }`}
                     onClick={handleAddSource}
                     disabled={sources.length >= 4 && !addingSource}
                   >
-                    <Plus className="w-3.5 h-3.5 mr-1.5" />
-                    Add Source {`(${sources.length}/4)`}
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Source
                   </Button>
 
                   {/* Clear */}
                   <Button
                     variant="outline"
                     size="sm"
-                    className="text-xs font-medium bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 border-0"
+                    className="text-sm font-medium bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 hover:shadow-[0_0_16px_rgba(239,68,68,0.15)] border-0 transition-all duration-300"
                     onClick={handleClear}
                   >
-                    <Trash2 className="w-3.5 h-3.5 mr-1.5" />
+                    <Trash2 className="w-4 h-4 mr-2" />
                     Clear
                   </Button>
 
-                  {/* Source count badge */}
-                  <Badge
-                    variant="outline"
-                    className="text-[11px] px-3 py-1 font-medium border-0 ml-auto"
+                  {/* Source count badge - more prominent */}
+                  <div
+                    className="ml-auto flex items-center gap-2 px-4 py-2 rounded-full border"
                     style={{
-                      backgroundColor: sources.length > 0 ? 'rgba(0, 212, 255, 0.1)' : 'rgba(255, 255, 255, 0.05)',
-                      color: sources.length > 0 ? '#00d4ff' : 'rgba(255, 255, 255, 0.3)',
+                      backgroundColor: sources.length > 0 ? 'rgba(0, 212, 255, 0.12)' : 'rgba(255, 255, 255, 0.04)',
+                      borderColor: sources.length > 0 ? 'rgba(0, 212, 255, 0.25)' : 'rgba(255, 255, 255, 0.08)',
+                      boxShadow: sources.length > 0 ? '0 0 16px rgba(0, 212, 255, 0.1)' : 'none',
                     }}
                   >
-                    <Sparkles className="w-3 h-3 mr-1.5" />
-                    {sources.length} source{sources.length !== 1 ? 's' : ''} active
-                  </Badge>
+                    <Target
+                      className="w-4 h-4"
+                      style={{ color: sources.length > 0 ? '#00d4ff' : 'rgba(255,255,255,0.25)' }}
+                    />
+                    <span
+                      className="text-sm font-semibold tabular-nums"
+                      style={{ color: sources.length > 0 ? '#00d4ff' : 'rgba(255,255,255,0.3)' }}
+                    >
+                      {sources.length}/4
+                    </span>
+                    <span
+                      className="text-xs font-medium"
+                      style={{ color: sources.length > 0 ? 'rgba(0,212,255,0.6)' : 'rgba(255,255,255,0.2)' }}
+                    >
+                      sources
+                    </span>
+                  </div>
                 </div>
 
-                {/* Preset Buttons Row */}
-                <div className="space-y-2">
-                  <span className="text-xs text-white/40 font-medium">Presets</span>
-                  <div className="flex flex-wrap gap-2">
+                {/* Preset Buttons - 3-column grid */}
+                <div className="space-y-3">
+                  <span className="text-sm text-white/50 font-medium flex items-center gap-2">
+                    <Crosshair className="w-3.5 h-3.5 text-white/30" />
+                    Select a preset
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <Button
                       variant="outline"
                       size="sm"
-                      className="text-xs font-medium border-0 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 text-white/70 hover:text-white hover:from-cyan-500/20 hover:to-purple-500/20 transition-all duration-200"
+                      className="text-sm font-medium border-0 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 text-white/70 hover:text-white hover:from-cyan-500/20 hover:to-purple-500/20 hover:shadow-[0_0_20px_rgba(0,212,255,0.12)] transition-all duration-300 w-full justify-start"
                       onClick={() => applyPreset('2-source')}
                     >
-                      <Waves className="w-3.5 h-3.5 mr-1.5 text-cyan-400" />
+                      <Waves className="w-4 h-4 mr-2 text-cyan-400" />
                       2-Source Interference
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      className="text-xs font-medium border-0 bg-gradient-to-r from-purple-500/10 to-pink-500/10 text-white/70 hover:text-white hover:from-purple-500/20 hover:to-pink-500/20 transition-all duration-200"
+                      className="text-sm font-medium border-0 bg-gradient-to-r from-purple-500/10 to-pink-500/10 text-white/70 hover:text-white hover:from-purple-500/20 hover:to-pink-500/20 hover:shadow-[0_0_20px_rgba(139,92,246,0.12)] transition-all duration-300 w-full justify-start"
                       onClick={() => applyPreset('3-source')}
                     >
-                      <Sparkles className="w-3.5 h-3.5 mr-1.5 text-purple-400" />
+                      <Sparkles className="w-4 h-4 mr-2 text-purple-400" />
                       3-Source Pattern
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      className="text-xs font-medium border-0 bg-gradient-to-r from-green-500/10 to-cyan-500/10 text-white/70 hover:text-white hover:from-green-500/20 hover:to-cyan-500/20 transition-all duration-200"
+                      className="text-sm font-medium border-0 bg-gradient-to-r from-green-500/10 to-cyan-500/10 text-white/70 hover:text-white hover:from-green-500/20 hover:to-cyan-500/20 hover:shadow-[0_0_20px_rgba(16,185,129,0.12)] transition-all duration-300 w-full justify-start"
                       onClick={() => applyPreset('double-slit')}
                     >
-                      <Zap className="w-3.5 h-3.5 mr-1.5 text-green-400" />
+                      <Zap className="w-4 h-4 mr-2 text-green-400" />
                       Double Slit
                     </Button>
                   </div>
@@ -877,6 +1050,62 @@ export function WaveSimulation() {
               </div>
             </CardContent>
           </Card>
+        </motion.div>
+
+        {/* Tips Section - Expandable */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="mt-4 max-w-3xl mx-auto"
+        >
+          <button
+            onClick={() => setTipsExpanded(!tipsExpanded)}
+            className="w-full flex items-center gap-2 px-4 py-3 rounded-xl transition-all duration-300 group"
+            style={{
+              backgroundColor: 'rgba(139, 92, 246, 0.05)',
+              border: '1px solid rgba(139, 92, 246, 0.1)',
+            }}
+          >
+            <Lightbulb className="w-4 h-4 text-purple-400 shrink-0" />
+            <span className="text-sm font-medium text-white/60 group-hover:text-white/80 transition-colors duration-200">
+              Physics Tips
+            </span>
+            <ChevronDown
+              className={`w-4 h-4 text-purple-400/50 ml-auto transition-transform duration-300 ${
+                tipsExpanded ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          <AnimatePresence>
+            {tipsExpanded && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="overflow-hidden"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+                  {physicsTips.map((tip, i) => (
+                    <div
+                      key={tip.title}
+                      className="px-4 py-3 rounded-lg"
+                      style={{
+                        backgroundColor: `rgba(139, 92, 246, ${0.03 + i * 0.01})`,
+                        border: '1px solid rgba(139, 92, 246, 0.08)',
+                      }}
+                    >
+                      <h4 className="text-sm font-semibold text-purple-300 mb-1">{tip.title}</h4>
+                      <p className="text-xs text-white/45 leading-relaxed">{tip.content}</p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       </div>
     </section>
