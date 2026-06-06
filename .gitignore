@@ -54,5 +54,5 @@ server.log
 /skills/
 /.claude/
 .zscripts
-claude.md
+CLAUDE.md
 .idea
