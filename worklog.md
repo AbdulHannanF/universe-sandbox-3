@@ -1273,3 +1273,156 @@ Completed initial project setup, cosmic dark theme, and built 12 core section co
 5. Performance: further optimize with dynamic imports for simulation components
 6. Add user accounts and saved simulation sharing
 7. Add simulation data export (CSV/JSON) for research
+
+---
+## Phase X: Simulation Spotlight Component (Task 3-b)
+
+### Current Project Status Assessment
+- 30+ sections + settings panel + scroll progress + keyboard shortcuts + ambient soundscape running on port 3000
+- Pre-existing lint error in nbody-simulation.tsx (react-hooks/immutability — not from this task)
+- Simulation Spotlight was requested as a new visually rich "Featured Simulations" section
+
+### New Features Completed
+
+**1. Simulation Spotlight Component (`simulation-spotlight.tsx`):**
+- Featured simulation carousel with 6 showcased simulations:
+  - Orbital Mechanics (N-Body), Wave Interference, Fluid Dynamics, Lorenz Attractor, Mandelbrot Fractal, Double Pendulum
+- Each featured simulation card shows:
+  - Large gradient visual area with animated glow circles and rotating icon
+  - Title with gradient text (accent color → white)
+  - Subtitle in monospace (e.g., "Gravitational N-Body Problem")
+  - Short description (2-3 lines)
+  - Domain badge (Astrophysics, Quantum Physics, etc.) with domain-specific color
+  - Difficulty badge (Beginner/Intermediate/Advanced) with color coding
+  - "FEATURED" badge with pulsing glow animation (Zap icon)
+  - "Launch Simulation →" button with gradient background and hover slide effect
+  - User count ("3.2K users") with Users icon
+  - Star rating (4.7-4.9/5) with filled/half/empty stars
+  - Feature pills (3 per simulation) with accent-colored borders
+- Auto-rotate every 5 seconds with `useEffect` + `setInterval`, paused on hover
+- Left/right navigation arrows with hover glow effects
+- Progress dots at bottom with active state glow and elongated shape
+- Right side "What's Trending" panel with 4 trending simulations:
+  - Rank numbers (#1-#4) with domain-colored backgrounds
+  - Mini gradient visual + glow dot
+  - Title, domain, user count
+  - Flame icon on "hot" items
+  - "HOT" badge in header
+  - "View all simulations →" link
+- Bottom mini-preview strip: 6 gradient thumbnails (3 cols mobile, 6 cols desktop)
+  - Clickable to jump to specific simulation
+  - Active state with accent border and glow
+- Framer Motion animations:
+  - Slide transitions between featured cards (directional enter/exit)
+  - Staggered entrance on trending cards
+  - Pulsing glow on "FEATURED" badge and visual area
+  - Rotating icon in gradient visual
+- Section wrapper with `id="spotlight"`
+- Ambient background glow (purple/cyan radial gradients)
+- Responsive: stack vertically on mobile, side-by-side on desktop
+
+**2. Page Integration (`page.tsx`):**
+- Added SimulationSpotlight import
+- Inserted after PhilosophySection with purple→cyan section divider
+- Section divider after spotlight (purple→pink) before SimulationQuickStart
+
+**3. Navbar Update (`navbar.tsx`):**
+- Added "Spotlight" nav link pointing to `#spotlight`
+- Placed after Philosophy link (22 total nav links)
+
+### Verification Results
+- ESLint on new component: ✅ Clean (no errors in simulation-spotlight.tsx, page.tsx, navbar.tsx)
+- Dev server: ✅ Running on port 3000, HTTP 200
+- Pre-existing lint error in nbody-simulation.tsx (not from this task)
+
+### Total Sections (26 + floating panels):
+1. Hero (UNIVERSE SANDBOX 3)
+2. Core Philosophy
+3. Simulation Spotlight (NEW — featured carousel, trending panel, mini preview strip)
+4. Quick-Start Simulations
+5. Saved Simulations (CRUD)
+6-25. (all existing sections unchanged)
+26. Footer
++ Cosmic Settings Panel, Scroll Progress, Keyboard Shortcuts, Ambient Soundscape
+
+
+---
+## Phase 12: Pendulum Wave, Simulation Spotlight, N-Body & Footer Enhancements (Cron Review R9)
+
+### Current Project Status Assessment
+- 29 sections + settings panel + scroll progress + keyboard shortcuts + ambient soundscape running on port 3000
+- ESLint clean, no runtime errors
+- VLM ratings: Hero 8/10, Domains 8/10, Simulations 7/10, Bottom 6/10
+- Bottom sections identified as needing significant improvement
+- No page errors, dev server HTTP 200
+
+### Bug Fixes
+- No bugs found during QA - all existing components compile and render correctly
+
+### New Features Completed
+
+**1. Pendulum Wave Simulation (VLM 9/10):**
+- Classic physics: theta(t) = theta_max * cos(omega*t), omega = sqrt(g/L)
+- 10-30 pendulums, cosmic color gradient (cyan-purple-pink)
+- Velocity-proportional glow, fading trails, gradient support bar
+- Controls: count, gravity, amplitude, play/pause, reset, trail toggle
+- 4 presets: Classic Wave, Slow Motion, Fast Wave, Dense Array
+- FPS counter, time display, collapsible settings panel
+
+**2. Simulation Spotlight (VLM 8/10):**
+- Auto-rotating carousel showcasing 6 featured simulations
+- Featured card: gradient visual, title, description, badges, launch button, ratings
+- Auto-rotates every 5s, pauses on hover
+- Navigation arrows, progress dots, mini-preview strip
+- Whats Trending panel with 4 trending items
+- Responsive: stacks on mobile, 2/3 + 1/3 grid on desktop
+
+### Styling Improvements Completed
+
+**1. N-Body Gravitational Simulation Enhancement:**
+- Nebula background (4 drifting colored clouds)
+- FPS counter (color-coded), body count display
+- Star corona/rays effect (6 animated light rays)
+- Collision detection (larger absorbs smaller)
+- Screenshot button (exports PNG)
+- 4 presets: Solar System, Binary Star, Galaxy Cluster, Asteroid Belt
+- Energy display bars (KE + PE), gradient trail rendering
+- Refactored to SimState class
+
+**2. Footer Enhancement (VLM 9/10):**
+- Cosmic particle effects (30 floating particles)
+- Mission Statement banner with quote
+- Recent Updates mini-section (4 changelog items)
+- Enhanced partner logos (3x2 grid with hover effects)
+- Tech stack badges (6 technologies)
+- Newsletter success animation
+- Ambient gradient effects, improved social icons
+
+**3. Navbar Update:**
+- Added Pendulum Wave and Spotlight links (22+ total)
+
+### Verification Results
+- ESLint: Clean
+- Dev server: HTTP 200
+- No page errors
+- VLM: Pendulum Wave 9/10, Spotlight 8/10, Footer 9/10, N-Body 7/10
+- Total: 31 sections + extras
+
+### Unresolved Issues / Risks
+- framer-motion SSR warnings (harmless)
+- Page very long (31+ sections)
+- Community Dashboard uses simulated data
+- Theme switching limited to CSS custom properties
+- Some sims low FPS in headless browser
+
+### Priority Recommendations for Next Phase
+1. Schrodinger equation visualization
+2. Export/screenshot for all sims
+3. Dark/light theme toggle
+4. Connect Community Dashboard to real backend
+5. Performance optimization
+6. More interactive demos
+7. WebSocket collaboration
+8. User accounts and sharing
+9. Simulation data export (CSV/JSON)
+

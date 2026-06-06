@@ -15,6 +15,7 @@ import {
 
 const NAV_LINKS = [
   { label: 'Philosophy', href: '#philosophy' },
+  { label: 'Spotlight', href: '#spotlight' },
   { label: 'Quick Start', href: '#quick-start' },
   { label: 'Domains', href: '#domains' },
   { label: 'Modes', href: '#modes' },
@@ -32,6 +33,7 @@ const NAV_LINKS = [
   { label: 'Three-Body', href: '#three-body' },
   { label: 'Rx-Diffusion', href: '#reaction-diffusion' },
   { label: 'Life', href: '#game-of-life' },
+  { label: 'Pendulum Wave', href: '#pendulum-wave' },
   { label: 'Community', href: '#community' },
   { label: 'Timeline', href: '#milestones' },
   { label: 'Vision', href: '#vision' },

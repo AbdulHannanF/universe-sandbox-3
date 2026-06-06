@@ -24,6 +24,7 @@ import { DoublePendulum } from '@/components/universe/double-pendulum'
 import { ThreeBody } from '@/components/universe/three-body'
 import { GameOfLife } from '@/components/universe/game-of-life'
 import { ReactionDiffusion } from '@/components/universe/reaction-diffusion'
+import { PendulumWave } from '@/components/universe/pendulum-wave'
 import { CommunityDashboard } from '@/components/universe/community-dashboard'
 import { PeriodicTable } from '@/components/universe/periodic-table'
 import { LongTermVision } from '@/components/universe/long-term-vision'
@@ -34,6 +35,7 @@ import { CosmicSettingsProvider, CosmicSettingsPanel } from '@/components/univer
 import { AmbientSoundscape } from '@/components/universe/ambient-soundscape'
 import { ScrollProgress } from '@/components/universe/scroll-progress'
 import { KeyboardShortcuts } from '@/components/universe/keyboard-shortcuts'
+import { SimulationSpotlight } from '@/components/universe/simulation-spotlight'
 import { LazySection } from '@/components/universe/lazy-section'
 
 export default function Home() {
@@ -47,6 +49,8 @@ export default function Home() {
           <HeroSection />
           <SectionDivider color1="#00d4ff" color2="#8b5cf6" />
           <PhilosophySection />
+          <SectionDivider color1="#8b5cf6" color2="#00d4ff" />
+          <SimulationSpotlight />
           <SectionDivider color1="#8b5cf6" color2="#ec4899" />
           <SimulationQuickStart />
           <SectionDivider color1="#ec4899" color2="#00d4ff" />
@@ -130,6 +134,10 @@ export default function Home() {
           <LazySection>
             <SectionDivider color1="#10b981" color2="#f59e0b" />
             <GameOfLife />
+          </LazySection>
+          <LazySection>
+            <SectionDivider color1="#f59e0b" color2="#ec4899" />
+            <PendulumWave />
           </LazySection>
           <LazySection>
             <SectionDivider color1="#10b981" color2="#ec4899" />
