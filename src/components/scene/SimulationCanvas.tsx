@@ -9,14 +9,15 @@ export function SimulationCanvas() {
   return (
     <Canvas
       className="absolute inset-0"
-      camera={{ position: [0, 60, 60], fov: 55, near: 0.01, far: 10000 }}
+      camera={{ position: [0, 60, 60], fov: 52, near: 0.005, far: 12000 }}
       gl={{
         antialias: true,
-        toneMapping: 3,       // ACESFilmicToneMapping
-        toneMappingExposure: 1.0,
+        toneMapping: 3,             // ACESFilmicToneMapping — preserves highlights
+        toneMappingExposure: 1.15,  // slightly brighter overall
         powerPreference: 'high-performance',
+        logarithmicDepthBuffer: true, // eliminates z-fighting at large scale differences
       }}
-      dpr={[1, 1.75]}
+      dpr={[1, 2]}
       shadows={false}
     >
       <Suspense fallback={null}>

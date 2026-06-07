@@ -5,7 +5,8 @@ import * as THREE from 'three'
 import type { Body } from '@/simulation/physics'
 import { AU_TO_DISPLAY } from '@/simulation/constants'
 
-const SEGMENTS = 256
+const SEGMENTS = 320
+const G = 6.674e-11
 
 interface OrbitPathProps {
   body: Body
@@ -13,54 +14,102 @@ interface OrbitPathProps {
 }
 
 export function OrbitPath({ body, allBodies }: OrbitPathProps) {
-  // Find the dominant attractor (largest mass, usually the star)
+  // Dominant attractor: highest-mass body that is not this body
   const attractor = useMemo(
-    () => allBodies.reduce((max, b) => (b.id !== body.id && b.mass > max.mass) ? b : max, allBodies[0]),
+    () => allBodies.reduce(
+      (best, b) => (b.id !== body.id && !b.merged && b.mass > best.mass) ? b : best,
+      allBodies.find(b => b.id !== body.id && !b.merged) ?? allBodies[0]
+    ),
     [allBodies, body.id]
   )
 
   const points = useMemo(() => {
     if (!attractor || attractor.id === body.id) return null
 
-    // Compute orbital elements from current state vectors
-    const G = 6.674e-11
     const mu = G * attractor.mass
 
+    // Relative state vectors (body relative to attractor)
     const rx = body.x - attractor.x
     const ry = body.y - attractor.y
     const rz = body.z - attractor.z
     const r = Math.sqrt(rx * rx + ry * ry + rz * rz)
+    if (r < 1e3) return null
 
     const vx = body.vx - attractor.vx
     const vy = body.vy - attractor.vy
     const vz = body.vz - attractor.vz
     const v2 = vx * vx + vy * vy + vz * vz
 
-    // Vis-viva: a = -mu / (v² - 2μ/r)
+    // Specific orbital energy
     const energy = v2 / 2 - mu / r
-    if (energy >= 0) return null  // hyperbolic orbit (escape trajectory)
+    if (energy >= 0) return null  // hyperbolic — no closed orbit
 
-    const a = -mu / (2 * energy)  // semi-major axis in meters
+    // Semi-major axis (metres)
+    const a = -mu / (2 * energy)
 
-    // Eccentricity vector
-    const vdotr = vx * rx + vy * ry + vz * rz
-    const ex = (1 / mu) * ((v2 - mu / r) * rx - vdotr * vx)
-    const ey = (1 / mu) * ((v2 - mu / r) * ry - vdotr * vy)
-    const ecc = Math.sqrt(ex * ex + ey * ey)
+    // Specific angular momentum h = r × v (orbit normal direction)
+    const hx = ry * vz - rz * vy
+    const hy = rz * vx - rx * vz
+    const hz = rx * vy - ry * vx
+    const hmag = Math.sqrt(hx * hx + hy * hy + hz * hz)
+    if (hmag < 1e-6) return null  // degenerate (radial plunge)
 
-    const b = a * Math.sqrt(Math.max(0, 1 - ecc * ecc))  // semi-minor axis
+    // Unit orbit normal
+    const hnx = hx / hmag
+    const hny = hy / hmag
+    const hnz = hz / hmag
 
-    // Build ellipse points in orbital plane then transform to world space
-    // Simplified: use current position as periapsis reference
+    // Eccentricity vector e = (v × h)/mu − r̂  (points toward periapsis)
+    // v × h
+    const vxhx = vy * hz - vz * hy
+    const vxhy = vz * hx - vx * hz
+    const vxhz = vx * hy - vy * hx
+
+    const ex = vxhx / mu - rx / r
+    const ey = vxhy / mu - ry / r
+    const ez = vxhz / mu - rz / r
+    const ecc = Math.sqrt(ex * ex + ey * ey + ez * ez)
+
+    if (ecc >= 1.0) return null  // hyperbolic
+
+    const b_axis = a * Math.sqrt(Math.max(0, 1 - ecc * ecc))
+
+    // Periapsis unit direction (p̂).
+    // For near-circular orbits use current r direction to avoid numerical noise.
+    let px_dir: [number, number, number]
+    if (ecc > 1e-4) {
+      px_dir = [ex / ecc, ey / ecc, ez / ecc]
+    } else {
+      px_dir = [rx / r, ry / r, rz / r]
+    }
+
+    // In-plane perpendicular: q̂ = ĥ × p̂
+    const qx = hny * px_dir[2] - hnz * px_dir[1]
+    const qy = hnz * px_dir[0] - hnx * px_dir[2]
+    const qz = hnx * px_dir[1] - hny * px_dir[0]
+
+    // Attractor display position
+    const atX = attractor.x * AU_TO_DISPLAY
+    const atY = attractor.y * AU_TO_DISPLAY
+    const atZ = attractor.z * AU_TO_DISPLAY
+
+    // Build ellipse in 3D.  Parametric form with focus at attractor:
+    //   P(θ) = attractor + (a·cosθ − a·e)·p̂ + b·sinθ·q̂
     const pts: THREE.Vector3[] = []
-    const centerX = attractor.x - ex * a
-    const centerZ = attractor.z - ey * a  // simplified 2D in XZ plane
-
     for (let i = 0; i <= SEGMENTS; i++) {
-      const angle = (i / SEGMENTS) * Math.PI * 2
-      const px = centerX + a * Math.cos(angle)
-      const pz = centerZ + b * Math.sin(angle)
-      pts.push(new THREE.Vector3(px * AU_TO_DISPLAY, 0, pz * AU_TO_DISPLAY))
+      const theta = (i / SEGMENTS) * Math.PI * 2
+      const cosT = Math.cos(theta)
+      const sinT = Math.sin(theta)
+
+      const ox = (a * cosT - a * ecc) * px_dir[0] + b_axis * sinT * qx
+      const oy = (a * cosT - a * ecc) * px_dir[1] + b_axis * sinT * qy
+      const oz = (a * cosT - a * ecc) * px_dir[2] + b_axis * sinT * qz
+
+      pts.push(new THREE.Vector3(
+        atX + ox * AU_TO_DISPLAY,
+        atY + oy * AU_TO_DISPLAY,
+        atZ + oz * AU_TO_DISPLAY,
+      ))
     }
 
     return pts
@@ -81,7 +130,7 @@ export function OrbitPath({ body, allBodies }: OrbitPathProps) {
       <lineBasicMaterial
         color={col}
         transparent
-        opacity={0.2}
+        opacity={0.22}
         depthWrite={false}
       />
     </line>

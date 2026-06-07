@@ -1,7 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="ee8e7f85-2b81-498d-8268-944339dee6a8" name="Changes" comment="" />
+    <list default="true" id="ee8e7f85-2b81-498d-8268-944339dee6a8" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/SimulationApp.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/SimulationApp.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/overlay/SimulationOverlay.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/overlay/SimulationOverlay.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/scene/OrbitPath.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/scene/OrbitPath.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/scene/PlanetMesh.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/scene/PlanetMesh.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/scene/SimulationCanvas.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/scene/SimulationCanvas.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/scene/SolarSystem.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/scene/SolarSystem.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/scene/StarBackground.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/scene/StarBackground.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/scene/SunMesh.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/scene/SunMesh.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/simulation/presets.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/simulation/presets.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/simulation/store.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/simulation/store.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -32,7 +46,7 @@
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;js.debugger.nextJs.config.created.client&quot;: &quot;true&quot;,
     &quot;js.debugger.nextJs.config.created.server&quot;: &quot;true&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
@@ -73,7 +87,12 @@
       <option name="presentableId" value="Default" />
       <updated>1780769330271</updated>
       <workItem from="1780769331614" duration="54000" />
+      <workItem from="1780777517281" duration="159000" />
+      <workItem from="1780852021013" duration="93000" />
     </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
 </project>
